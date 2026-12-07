@@ -23,9 +23,8 @@ A clean, modular, performance-tuned NixOS configuration architecture built on **
 │   │   └── features/        # gui, ai, gaming, security, tailscale
 │   └── home/                # Feature-aware Home Manager modules (reads `osConfig.amethelune.*`)
 ├── profiles/
-│   ├── desktop.nix          # Shared Wayland desktop defaults
-│   ├── workstation.nix      # Desktop + full AI + gaming
-│   └── laptop.nix           # Desktop + laptop power management
+│   ├── roles/               # desktop, workstation, laptop
+│   └── hardware/            # amd-gpu
 └── hosts/
     ├── moonbox/             # ~25-line declarative host spec
     └── bluebird/            # ~25-line declarative host spec

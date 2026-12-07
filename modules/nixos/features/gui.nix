@@ -35,16 +35,7 @@ in
     programs.niri.enable = cfg.compositor == "niri";
     programs.hyprland.enable = cfg.compositor == "hyprland";
 
-    # Audio (PipeWire)
-    security.rtkit.enable = true;
-    services.pipewire = {
-      enable = true;
-      alsa.enable = true;
-      alsa.support32Bit = true;
-      pulse.enable = true;
-    };
-
-    # Graphics acceleration
+    # Graphics acceleration (hardware profiles can add vendor-specific drivers on top)
     hardware.graphics = {
       enable = true;
       enable32Bit = true;

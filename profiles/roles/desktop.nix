@@ -3,6 +3,13 @@
   amethelune = {
     preservation.enable = lib.mkDefault true;
 
+    locale.inputMethod.enable = lib.mkDefault true;
+
+    hardware = {
+      audio.enable = lib.mkDefault true;
+      bluetooth.enable = lib.mkDefault true;
+    };
+
     performance = {
       zram.enable = lib.mkDefault true;
       scx = {

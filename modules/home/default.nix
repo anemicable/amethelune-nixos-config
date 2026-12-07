@@ -6,12 +6,18 @@
 }:
 let
   user = osConfig.amethelune.user.name;
+  avatar = osConfig.amethelune.user.avatar;
 in
 {
   home = {
     username = user;
     homeDirectory = lib.mkForce "/home/${user}";
     stateVersion = osConfig.amethelune.host.stateVersion;
+
+    file = lib.mkIf (avatar != null) {
+      ".face".source = avatar;
+      ".face.icon".source = avatar;
+    };
 
     sessionVariables = {
       EDITOR = "nvim";
