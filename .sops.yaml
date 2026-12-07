@@ -1,0 +1,8 @@
+keys:
+  - &mistflow age1qs63p90ycam2mnywh8mdgrg74tpt8c8v66lqc8ga8mv4cax3z9qs3ln3nz
+
+creation_rules:
+  - path_regex: secrets/[^/]+\.(yaml|json|env|ini)$
+    key_groups:
+      - age:
+          - *mistflow

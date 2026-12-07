@@ -7,9 +7,10 @@
       tailscaleOnly = lib.mkDefault false;
     };
 
-    # Flip `enable = true` and point `sopsFile` to `../../secrets/secrets.yaml`
-    # once you copy your encrypted secrets file into this repository.
-    sops.enable = lib.mkDefault false;
+    sops = {
+      enable = lib.mkDefault true;
+      sopsFile = lib.mkDefault ../../secrets/secrets.yaml;
+    };
 
     hardening.enable = lib.mkDefault false;
   };
