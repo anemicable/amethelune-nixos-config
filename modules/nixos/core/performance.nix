@@ -1,0 +1,42 @@
+{ config, lib, ... }:
+let
+  cfg = config.amethelune.performance;
+in
+{
+  # Compressed in-RAM swap (dramatically improves responsiveness under heavy builds/AI)
+  zramSwap = lib.mkIf cfg.zram.enable {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 50;
+    priority = 100;
+  };
+
+  # sched_ext BPF CPU scheduler (requires kernel >= 6.12, enabled via linuxPackages_latest)
+  services.scx = lib.mkIf cfg.scx.enable {
+    enable = true;
+    inherit (cfg.scx) scheduler;
+  };
+
+  # SSD trim & Btrfs background scrub
+  services.fstrim.enable = true;
+  services.btrfs.autoScrub = {
+    enable = true;
+    interval = "monthly";
+    fileSystems = [ "/persist" ];
+  };
+
+  # Tuned VM & network sysctls for desktop/workstation latency
+  boot.kernel.sysctl = {
+    "vm.swappiness" = lib.mkDefault (if cfg.zram.enable then 180 else 10);
+    "vm.vfs_cache_pressure" = 50;
+    "vm.page-cluster" = 0;
+
+    # BBR TCP congestion control for better throughput & lower latency
+    "net.core.default_qdisc" = "cake";
+    "net.ipv4.tcp_congestion_control" = "bbr";
+  };
+
+  # Laptop vs Desktop power management
+  services.upower.enable = config.amethelune.host.formFactor == "laptop";
+  services.power-profiles-daemon.enable = config.amethelune.host.formFactor == "laptop";
+}

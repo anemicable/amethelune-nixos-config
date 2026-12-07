@@ -1,0 +1,24 @@
+{ lib, ... }:
+{
+  amethelune = {
+    preservation.enable = lib.mkDefault true;
+
+    performance = {
+      zram.enable = lib.mkDefault true;
+      scx = {
+        enable = lib.mkDefault true;
+        scheduler = lib.mkDefault "scx_lavd";
+      };
+    };
+
+    features = {
+      gui = {
+        enable = lib.mkDefault true;
+        compositor = lib.mkDefault "niri";
+        shell = lib.mkDefault "dms";
+      };
+      security.ssh.enable = lib.mkDefault true;
+      tailscale.enable = lib.mkDefault true;
+    };
+  };
+}
