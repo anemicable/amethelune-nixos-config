@@ -1,7 +1,6 @@
 {
   osConfig,
   lib,
-  pkgs,
   ...
 }:
 let
@@ -9,7 +8,14 @@ let
   avatar = osConfig.amethelune.user.avatar;
 in
 {
-  imports = [ ./gui ];
+  imports = [
+    ./core/file-structure.nix
+    ./cli
+    ./gui
+    ./browsers/vivaldi.nix
+    ./code/vscode.nix
+    ./packages.nix
+  ];
 
   home = {
     username = user;
@@ -25,19 +31,7 @@ in
       EDITOR = "nvim";
       NIXOS_OZONE_WL = "1";
     };
-
-    packages = with pkgs; [
-      ripgrep
-      fd
-      bat
-      eza
-      btop
-      jq
-    ];
   };
 
   programs.home-manager.enable = true;
-
-  # Feature-aware HM modules can read `osConfig.amethelune.*` directly
-  # (e.g., `lib.mkIf (osConfig.amethelune.features.gui.compositor == "niri") { ... }`)
 }

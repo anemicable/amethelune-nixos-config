@@ -51,3 +51,7 @@ detect-specs host=`hostname`:
 # Preview detected hardware specs without writing files
 detect-specs-dry host=`hostname`:
     bash ./scripts/detect-specs.sh --host {{host}} --dry-run
+
+# Clone or update wallpapers repo into ~/Pictures/Wallpapers
+sync-wallpapers repo="git@github.com:mistflow/amethelune-wallpapers.git":
+    if [ -d "$HOME/Pictures/Wallpapers/.git" ]; then git -C "$HOME/Pictures/Wallpapers" pull; else git clone "{{repo}}" "$HOME/Pictures/Wallpapers"; fi
