@@ -10,6 +10,7 @@
 
     features = {
       ai.level = lib.mkDefault "full";
+      containers.backend = lib.mkDefault "docker";
       gaming.enable = lib.mkDefault true;
       downloads.qbittorrent.enable = lib.mkDefault true;
     };
