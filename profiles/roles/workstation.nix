@@ -11,6 +11,7 @@
     features = {
       ai.level = lib.mkDefault "full";
       gaming.enable = lib.mkDefault true;
+      downloads.qbittorrent.enable = lib.mkDefault true;
     };
   };
 }
