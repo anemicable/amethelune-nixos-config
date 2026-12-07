@@ -43,3 +43,11 @@ iso:
 # Clean old generations and optimise store
 clean:
     nh clean all --keep 5
+
+# Detect hardware specs for current machine and write hosts/<host>/specs.nix
+detect-specs host=`hostname`:
+    bash ./scripts/detect-specs.sh --host {{host}}
+
+# Preview detected hardware specs without writing files
+detect-specs-dry host=`hostname`:
+    bash ./scripts/detect-specs.sh --host {{host}} --dry-run
