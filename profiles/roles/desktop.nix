@@ -26,6 +26,7 @@
         displayManager = lib.mkDefault "dms-greeter";
       };
       tailscale.enable = lib.mkDefault true;
+      backups.borg.enable = lib.mkDefault true;
     };
   };
 }
