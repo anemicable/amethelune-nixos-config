@@ -1,7 +1,7 @@
 { ... }:
 {
   imports = [
-    ./gui.nix
+    ./gui
     ./ai.nix
     ./gaming.nix
     ./security

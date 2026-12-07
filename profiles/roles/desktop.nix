@@ -23,6 +23,7 @@
         enable = lib.mkDefault true;
         compositor = lib.mkDefault "niri";
         shell = lib.mkDefault "dms";
+        displayManager = lib.mkDefault "dms-greeter";
       };
       tailscale.enable = lib.mkDefault true;
     };

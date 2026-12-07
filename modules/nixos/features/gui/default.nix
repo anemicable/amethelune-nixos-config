@@ -9,8 +9,13 @@ let
   cfg = config.amethelune.features.gui;
 in
 {
+  imports = [
+    ./display-manager.nix
+    ./niri.nix
+  ];
+
   options.amethelune.features.gui = {
-    enable = mkEnableOption "Graphical desktop environment";
+    enable = mkEnableOption "Graphical Wayland desktop environment";
 
     compositor = mkOption {
       type = types.enum [
@@ -29,13 +34,21 @@ in
       default = "dms";
       description = "Desktop shell / bar / launcher.";
     };
+
+    displayManager = mkOption {
+      type = types.enum [
+        "dms-greeter"
+        "gdm"
+      ];
+      default = "dms-greeter";
+      description = "Login display manager.";
+    };
   };
 
   config = lib.mkIf cfg.enable {
-    programs.niri.enable = cfg.compositor == "niri";
     programs.hyprland.enable = cfg.compositor == "hyprland";
 
-    # Graphics acceleration (hardware profiles can add vendor-specific drivers on top)
+    # Graphics acceleration (hardware profiles can layer vendor-specific drivers on top)
     hardware.graphics = {
       enable = true;
       enable32Bit = true;
@@ -46,5 +59,12 @@ in
       enable = true;
       extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
     };
+
+    # Shared Wayland & desktop plumbing
+    environment.systemPackages = with pkgs; [
+      xwayland
+      wayland-utils
+      adwaita-icon-theme
+    ];
   };
 }

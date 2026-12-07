@@ -9,6 +9,8 @@ let
   avatar = osConfig.amethelune.user.avatar;
 in
 {
+  imports = [ ./gui ];
+
   home = {
     username = user;
     homeDirectory = lib.mkForce "/home/${user}";
