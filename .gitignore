@@ -1,0 +1,7 @@
+# Nix build artifacts & VM images
+result
+result-*
+*.qcow2
+
+# Personal scratchpad / roadmap notes
+IDEAS.md

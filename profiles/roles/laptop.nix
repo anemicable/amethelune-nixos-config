@@ -1,6 +1,9 @@
 { lib, ... }:
 {
-  imports = [ ./desktop.nix ];
+  imports = [
+    ./desktop.nix
+    ../security/travel.nix
+  ];
 
   amethelune = {
     host.formFactor = lib.mkDefault "laptop";

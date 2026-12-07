@@ -4,7 +4,7 @@
     ./gui.nix
     ./ai.nix
     ./gaming.nix
-    ./security.nix
+    ./security
     ./tailscale.nix
   ];
 }

@@ -24,7 +24,6 @@
         compositor = lib.mkDefault "niri";
         shell = lib.mkDefault "dms";
       };
-      security.ssh.enable = lib.mkDefault true;
       tailscale.enable = lib.mkDefault true;
     };
   };
