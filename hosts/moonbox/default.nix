@@ -1,8 +1,10 @@
 { ... }:
 {
   imports = [
-    ../../profiles/workstation.nix
-    # ./hardware-configuration.nix  # Add after running `nixos-generate-config`
+    ../../profiles/roles/workstation.nix
+    ../../profiles/hardware/amd-gpu.nix
+    ./hardware-configuration.nix
+    ./specs.nix
   ];
 
   # Notice how clean a host definition becomes when boilerplate lives in `lib/mkHost.nix`
@@ -21,7 +23,5 @@
       secureBoot = false; # Flip to `true` after enrolling keys with `sbctl`
       plymouth = true;
     };
-
-    features.ai.acceleration = "rocm";
   };
 }

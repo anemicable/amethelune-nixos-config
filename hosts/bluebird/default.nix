@@ -1,8 +1,10 @@
 { ... }:
 {
   imports = [
-    ../../profiles/laptop.nix
-    # ./hardware-configuration.nix  # Add after running `nixos-generate-config`
+    ../../profiles/roles/laptop.nix
+    ../../profiles/hardware/amd-gpu.nix
+    ./hardware-configuration.nix
+    ./specs.nix
   ];
 
   amethelune = {
