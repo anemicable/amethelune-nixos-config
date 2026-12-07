@@ -12,6 +12,7 @@ in
     ./core/file-structure.nix
     ./cli
     ./gui
+    ./gaming/lutris.nix
     ./browsers/vivaldi.nix
     ./code/vscode.nix
     ./packages.nix
