@@ -44,6 +44,8 @@ in
 
     tailscale = {
       expose = mkEnableOption "Expose local AI services over the Tailscale mesh (tailscale0)";
+
+      https = mkEnableOption "Serve AI web UIs over real HTTPS via Tailscale Serve (requires HTTPS enabled in Tailscale admin console)";
     };
 
     server = {

@@ -14,7 +14,7 @@ let
 
   enabled = resolved.chat != "off";
   withSearch = resolved.chat == "heavy";
-  bindHost = if cfg.tailscale.expose then "0.0.0.0" else "127.0.0.1";
+  bindHost = if (cfg.tailscale.expose && !cfg.tailscale.https) then "0.0.0.0" else "127.0.0.1";
   dataDir = "${cfg.storageDir}/open-webui";
 in
 {

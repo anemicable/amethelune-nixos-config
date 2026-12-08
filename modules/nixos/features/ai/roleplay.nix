@@ -44,7 +44,7 @@ in
 
         environment = {
           SILLYTAVERN_PORT = toString cfg.roleplay.port;
-          SILLYTAVERN_LISTEN = if cfg.tailscale.expose then "true" else "false";
+          SILLYTAVERN_LISTEN = if (cfg.tailscale.expose && !cfg.tailscale.https) then "true" else "false";
           # When exposed over Tailscale, rely on NixOS firewall (tailscale0-only) rather than
           # SillyTavern's loopback-only IP whitelist so bluebird/mobile can connect cleanly.
           SILLYTAVERN_WHITELISTMODE = if cfg.tailscale.expose then "false" else "true";

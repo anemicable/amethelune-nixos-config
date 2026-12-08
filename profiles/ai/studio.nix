@@ -5,7 +5,10 @@
   # Coding/chat starts by default; heavy creative services (roleplay, voice, image, video) start on-demand
   # via the runtime `ai` mode switcher so VRAM stays free until needed.
   amethelune.features.ai = {
-    tailscale.expose = lib.mkDefault true;
+    tailscale = {
+      expose = lib.mkDefault true;
+      https = lib.mkDefault true;
+    };
 
     text = {
       mode = lib.mkDefault "auto";

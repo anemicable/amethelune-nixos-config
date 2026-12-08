@@ -20,6 +20,7 @@ in
     ./roleplay.nix
     ./voice.nix
     ./media.nix
+    ./https.nix
     ./client.nix
     ./cli.nix
   ];
@@ -34,6 +35,10 @@ in
         {
           assertion = !cfg.tailscale.expose || config.amethelune.features.tailscale.enable;
           message = "amethelune.features.ai.tailscale.expose requires amethelune.features.tailscale.enable = true on '${host}'.";
+        }
+        {
+          assertion = !cfg.tailscale.https || cfg.tailscale.expose;
+          message = "amethelune.features.ai.tailscale.https requires amethelune.features.ai.tailscale.expose = true on '${host}'.";
         }
       ];
 

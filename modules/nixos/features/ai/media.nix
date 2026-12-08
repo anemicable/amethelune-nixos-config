@@ -20,7 +20,7 @@ let
   isHeavy = resolved.image == "heavy" || resolved.video != "off";
   useRocm = effectiveAccel == "rocm";
   useCuda = effectiveAccel == "cuda";
-  bindHost = if cfg.tailscale.expose then "0.0.0.0" else "127.0.0.1";
+  bindHost = if (cfg.tailscale.expose && !cfg.tailscale.https) then "0.0.0.0" else "127.0.0.1";
 
   defaultImage =
     if useRocm then

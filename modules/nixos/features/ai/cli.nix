@@ -38,6 +38,10 @@ let
 
   joinUnits = list: lib.concatStringsSep " " list;
 
+  tailscaleBin = lib.getExe config.services.tailscale.package;
+  jqBin = lib.getExe pkgs.jq;
+  useTailscaleHttps = cfg.tailscale.expose && cfg.tailscale.https;
+
   localCli = pkgs.writeShellScriptBin "ai" ''
         set -euo pipefail
 
@@ -76,15 +80,34 @@ let
           printf "  %-10s %-38s %s\n" "$label" "''${states[*]}" "$url"
         }
 
+        web_origin() {
+          if [ "${if useTailscaleHttps then "1" else "0"}" = "1" ]; then
+            local fqdn
+            fqdn="$(${tailscaleBin} status --json 2>/dev/null | ${jqBin} -r '.Self.DNSName // "" | rtrimstr(".")' || true)"
+            if [ -n "$fqdn" ]; then
+              echo "https://$fqdn"
+              return
+            fi
+          fi
+          echo "http://${host}"
+        }
+
         cmd_status() {
+          local web_base
+          web_base="$(web_origin)"
           echo "Amethelune AI — host: ${host} (tier: ${tier}, tailscale: ${
-            if cfg.tailscale.expose then "exposed" else "local-only"
+            if useTailscaleHttps then
+              "https"
+            else if cfg.tailscale.expose then
+              "exposed"
+            else
+              "local-only"
           })"
           show_group "text"     "http://${host}:${toString cfg.text.port}"     "''${TEXT_UNITS[@]}"
-          show_group "chat"     "http://${host}:${toString cfg.chat.port}"     "''${CHAT_UNITS[@]}"
-          show_group "roleplay" "http://${host}:${toString cfg.roleplay.port}" "''${RP_UNITS[@]}"
+          show_group "chat"     "$web_base:${toString cfg.chat.port}"          "''${CHAT_UNITS[@]}"
+          show_group "roleplay" "$web_base:${toString cfg.roleplay.port}"      "''${RP_UNITS[@]}"
           show_group "voice"    "http://${host}:${toString cfg.voice.port}"    "''${VOICE_UNITS[@]}"
-          show_group "image"    "http://${host}:${toString cfg.image.port}"    "''${IMAGE_UNITS[@]}"
+          show_group "image"    "$web_base:${toString cfg.image.port}"         "''${IMAGE_UNITS[@]}"
         }
 
         cmd_mode() {
@@ -168,11 +191,17 @@ let
 
         case "''${1:-status}" in
           urls)
+            FQDN="$(${tailscaleBin} status --json 2>/dev/null | ${jqBin} -r --arg h "$REMOTE" '(.Peer // {})[] | select(.HostName == $h or (.DNSName | startswith($h + "."))) | .DNSName | rtrimstr(".")' | head -n1 || true)"
+            if [ -n "$FQDN" ]; then
+              WEB_BASE="https://$FQDN"
+            else
+              WEB_BASE="http://$REMOTE"
+            fi
             echo "Remote AI provider: $REMOTE (via Tailscale)"
             echo "  Ollama API:   http://$REMOTE:${toString cfg.text.port}"
-            echo "  Open WebUI:   http://$REMOTE:${toString cfg.chat.port}"
-            echo "  SillyTavern:  http://$REMOTE:${toString cfg.roleplay.port}"
-            echo "  ComfyUI:      http://$REMOTE:${toString cfg.image.port}"
+            echo "  Open WebUI:   $WEB_BASE:${toString cfg.chat.port}"
+            echo "  SillyTavern:  $WEB_BASE:${toString cfg.roleplay.port}"
+            echo "  ComfyUI:      $WEB_BASE:${toString cfg.image.port}"
             ;;
           status|mode|start|stop|pull)
             exec ssh -t "$REMOTE" ai "$@"
