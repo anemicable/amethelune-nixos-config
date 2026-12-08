@@ -24,10 +24,12 @@ in
       ruff
       uv
       xdg-user-dirs
+      herdr-core
     ]
     ++ lib.optionals hasGui [
       # IDEs & databases
       antigravity-hub
+      herdr-app
       jetbrains.pycharm
       dbeaver-bin
 
