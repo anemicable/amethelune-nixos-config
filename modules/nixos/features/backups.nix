@@ -118,7 +118,7 @@ in
       compression = "auto,zstd";
       startAt = "daily";
       persistentTimer = true;
-      doInit = false;
+      doInit = true;
 
       prune.keep = {
         daily = 7;
@@ -130,7 +130,10 @@ in
     systemd.services."borgbackup-job-${jobName}" = {
       after = [ "network-online.target" ];
       wants = [ "network-online.target" ];
-      serviceConfig.EnvironmentFile = [ config.sops.templates."borg.env".path ];
+      serviceConfig = {
+        EnvironmentFile = [ config.sops.templates."borg.env".path ];
+        ReadWritePaths = [ "/persist/var/lib/borg" ];
+      };
     };
 
     systemd.tmpfiles.rules = [
