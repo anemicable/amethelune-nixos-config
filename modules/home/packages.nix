@@ -35,7 +35,6 @@ in
 
       # Browsers & media
       firefox
-      brave
       vlc
       feh
 

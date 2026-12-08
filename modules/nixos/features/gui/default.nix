@@ -13,6 +13,7 @@ in
     ./display-manager.nix
     ./niri.nix
     ./flatpak.nix
+    ./brave.nix
   ];
 
   options.amethelune.features.gui = {
