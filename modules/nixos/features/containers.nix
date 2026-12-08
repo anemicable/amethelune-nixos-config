@@ -39,7 +39,8 @@ in
         autoPrune = {
           enable = true;
           dates = "weekly";
-          flags = [ "--all" ];
+          # Avoid `--all` so stopped on-demand AI images (10-25 GiB) aren't wiped every week.
+          flags = [ ];
         };
       };
 
@@ -59,7 +60,8 @@ in
         autoPrune = {
           enable = true;
           dates = "weekly";
-          flags = [ "--all" ];
+          # Avoid `--all` so stopped on-demand AI images (10-25 GiB) aren't wiped every week.
+          flags = [ ];
         };
       };
 

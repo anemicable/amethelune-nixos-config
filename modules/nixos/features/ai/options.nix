@@ -130,6 +130,12 @@ in
         default = 3000;
         description = "Listening port for Open WebUI.";
       };
+
+      searxPort = mkOption {
+        type = types.port;
+        default = 8888;
+        description = "Localhost-only port for SearXNG (enabled when chat.mode = 'heavy').";
+      };
     };
 
     roleplay = {

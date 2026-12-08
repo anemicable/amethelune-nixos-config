@@ -16,6 +16,7 @@ in
   imports = [
     ./options.nix
     ./text.nix
+    ./chat.nix
     ./client.nix
   ];
 
