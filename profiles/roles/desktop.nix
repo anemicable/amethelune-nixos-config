@@ -28,6 +28,7 @@
       };
       tailscale.enable = lib.mkDefault true;
       backups.borg.enable = lib.mkDefault true;
+      cloud.gdrive.enable = lib.mkDefault true;
     };
   };
 }

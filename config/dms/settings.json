@@ -306,5 +306,6 @@
     "niri"
   ],
   "motionDuration": 0,
-  "interfaceStyle": "classic"
+  "interfaceStyle": "classic",
+  "audioMono": false
 }
