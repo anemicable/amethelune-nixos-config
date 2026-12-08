@@ -16,7 +16,7 @@ in
 
       gdm.enable = cfg.displayManager == "gdm";
 
-      dms-greeter = lib.mkIf (cfg.displayManager == "dms-greeter") {
+      dux-greeter = lib.mkIf (cfg.displayManager == "dms-greeter") {
         enable = true;
         compositor.name = cfg.compositor;
         configHome = "/home/${user}";

@@ -70,6 +70,8 @@
   programs.fzf = {
     enable = true;
     enableZshIntegration = true;
+    # Let Atuin own Ctrl-R history search while keeping fzf for Ctrl-T / Alt-C
+    historyWidget.zsh.command = "";
   };
 
   programs.atuin = {
