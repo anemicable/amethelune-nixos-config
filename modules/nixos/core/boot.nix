@@ -12,9 +12,6 @@ in
     # Latest mainline kernel (enables sched_ext, latest AMD/Wayland fixes)
     kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
 
-    # Systemd in initrd: faster parallel boot + native TPM2/FIDO2 LUKS unlock
-    initrd.systemd.enable = true;
-
     loader = {
       timeout = lib.mkDefault 2;
       efi.canTouchEfiVariables = true;
@@ -37,7 +34,6 @@ in
 
     # Clean, quiet boot
     consoleLogLevel = 3;
-    initrd.verbose = false;
     kernelParams = [
       "quiet"
       "udev.log_level=3"

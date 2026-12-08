@@ -12,9 +12,9 @@ in
   };
 
   # sched_ext BPF CPU scheduler (requires kernel >= 6.12, enabled via linuxPackages_latest)
-  services.scx = lib.mkIf cfg.scx.enable {
+  services.scx-loader = lib.mkIf cfg.scx.enable {
     enable = true;
-    inherit (cfg.scx) scheduler;
+    config.default_sched = cfg.scx.scheduler;
   };
 
   # SSD trim & Btrfs background scrub

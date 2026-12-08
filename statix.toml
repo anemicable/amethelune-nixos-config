@@ -1,0 +1,6 @@
+# Statix linter configuration for NixOS modules.
+# `repeated_keys` is disabled because separate `services.*` / `programs.*`
+# top-level assignments are idiomatic and easier to read in NixOS modules.
+disabled = [
+  "repeated_keys",
+]

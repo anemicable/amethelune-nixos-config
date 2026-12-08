@@ -1,14 +1,23 @@
-{ ... }:
-{
+_: {
   perSystem =
     { pkgs, ... }:
     {
       treefmt = {
         projectRootFile = "flake.nix";
         programs = {
-          nixfmt.enable = true;
-          deadnix.enable = true;
-          statix.enable = true;
+          # Run linters/rewriters first, then nixfmt last so output always converges in 1 pass
+          statix = {
+            enable = true;
+            priority = 1;
+          };
+          deadnix = {
+            enable = true;
+            priority = 2;
+          };
+          nixfmt = {
+            enable = true;
+            priority = 3;
+          };
         };
       };
 
@@ -19,7 +28,7 @@
             nativeBuildInputs = [ pkgs.statix ];
           }
           ''
-            statix check ${../.}
+            statix check --config ${../statix.toml} ${../.}
             touch $out
           '';
     };

@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (lib) mkOption types;
   cfg = config.amethelune.features.ai;
@@ -16,6 +21,16 @@ let
       "cpu";
 
   effectiveAccel = if cfg.acceleration == "auto" then autoAccel else cfg.acceleration;
+
+  ollamaPkg =
+    if effectiveAccel == "rocm" then
+      pkgs.ollama-rocm
+    else if effectiveAccel == "cuda" then
+      pkgs.ollama-cuda
+    else if effectiveAccel == "vulkan" then
+      pkgs.ollama-vulkan
+    else
+      pkgs.ollama-cpu;
 in
 {
   options.amethelune.features.ai = {
@@ -56,7 +71,7 @@ in
 
     services.ollama = {
       enable = true;
-      acceleration = if effectiveAccel == "cpu" then false else effectiveAccel;
+      package = ollamaPkg;
       # Bind to localhost by default; expose over Tailscale if needed
       host = "127.0.0.1";
     };

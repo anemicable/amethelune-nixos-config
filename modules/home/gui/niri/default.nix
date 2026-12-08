@@ -86,10 +86,11 @@ in
         };
       };
 
-      spawn-at-startup =
-        [ { command = [ "nm-applet" ]; } ]
-        ++ lib.optionals hasFcitx [ { command = [ "fcitx5" ]; } ]
-        ++ lib.optionals (gui.shell == "noctalia") [ { command = [ "noctalia-shell" ]; } ];
+      spawn-at-startup = [
+        { command = [ "nm-applet" ]; }
+      ]
+      ++ lib.optionals hasFcitx [ { command = [ "fcitx5" ]; } ]
+      ++ lib.optionals (gui.shell == "noctalia") [ { command = [ "noctalia-shell" ]; } ];
 
       prefer-no-csd = true;
       cursor.hide-when-typing = true;
