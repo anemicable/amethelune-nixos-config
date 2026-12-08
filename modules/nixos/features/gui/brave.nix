@@ -30,6 +30,11 @@ in
 
       # Network & isolation hardening
       HttpsOnlyMode = "force_enabled";
+      HttpAllowlist = [
+        "localhost"
+        "127.0.0.1"
+        config.amethelune.host.name
+      ];
       WebRtcIPHandling = "disable_non_proxied_udp";
       SitePerProcess = true;
       NetworkPredictionOptions = 2;

@@ -7,7 +7,7 @@
   amethelune.features.ai = {
     tailscale = {
       expose = lib.mkDefault true;
-      https = lib.mkDefault true;
+      https = lib.mkDefault false;
     };
 
     text = {
