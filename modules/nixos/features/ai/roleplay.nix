@@ -48,6 +48,7 @@ in
           # When exposed over Tailscale, rely on NixOS firewall (tailscale0-only) rather than
           # SillyTavern's loopback-only IP whitelist so bluebird/mobile can connect cleanly.
           SILLYTAVERN_WHITELISTMODE = if cfg.tailscale.expose then "false" else "true";
+          SILLYTAVERN_SECURITYOVERRIDE = if cfg.tailscale.expose then "true" else "false";
         };
       };
     };

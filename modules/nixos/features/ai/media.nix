@@ -66,8 +66,9 @@ in
         ++ lib.optionals useRocm [
           "--device=/dev/kfd"
           "--device=/dev/dri"
-          "--group-add=video"
-          "--group-add=render"
+          # Pass numeric host GIDs so Docker doesn't fail looking up `render` in the container's /etc/group
+          "--group-add=${toString config.ids.gids.video}"
+          "--group-add=${toString config.ids.gids.render}"
           "--security-opt=seccomp=unconfined"
         ]
         ++ lib.optionals useCuda [
