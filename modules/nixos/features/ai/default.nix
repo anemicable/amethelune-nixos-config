@@ -17,6 +17,8 @@ in
     ./options.nix
     ./text.nix
     ./chat.nix
+    ./roleplay.nix
+    ./voice.nix
     ./client.nix
   ];
 
