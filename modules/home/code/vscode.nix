@@ -7,8 +7,9 @@
 }:
 let
   hasGui = osConfig.amethelune.features.gui.enable;
+  flakeDir = osConfig.amethelune.user.flakeDir;
   profilePath = ".config/Code/User/profiles/67b82819";
-  datamancyDir = "${osConfig.amethelune.user.flakeDir}/config/vscode/datamancy";
+  datamancyDir = "${flakeDir}/config/vscode/datamancy";
 in
 {
   config = lib.mkIf hasGui {
@@ -26,8 +27,9 @@ in
       name = "Datamancy (VS Code)";
       genericName = "Career Code Editor";
       exec = "${pkgs.vscode.fhs}/bin/code --profile datamancy %F";
-      icon = "vscode";
+      icon = "${flakeDir}/assets/icons/datamancy-vscode.png";
       terminal = false;
+      type = "Application";
       categories = [
         "Development"
         "IDE"

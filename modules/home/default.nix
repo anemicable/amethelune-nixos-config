@@ -13,6 +13,7 @@ in
     ./cli
     ./gui
     ./gaming/lutris.nix
+    ./browsers/chrome.nix
     ./browsers/vivaldi.nix
     ./code/vscode.nix
     ./packages.nix

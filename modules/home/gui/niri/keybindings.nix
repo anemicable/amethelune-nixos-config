@@ -23,6 +23,19 @@ in
         "vivaldi"
         "--user-data-dir=${configDir}/vivaldi-moonflow"
       ];
+      "Mod+G".action.spawn = [
+        "flatpak"
+        "run"
+        "com.google.Chrome"
+        "--profile-directory=Luna"
+      ];
+      "Mod+A".action.spawn = [ "antigravity" ];
+      "Mod+S".action.spawn = [ "code" ];
+      "Mod+D".action.spawn = [
+        "code"
+        "--profile"
+        "datamancy"
+      ];
       "Mod+V".action.spawn = [
         "codium"
         "--ozone-platform=wayland"
@@ -74,13 +87,6 @@ in
         "ipc"
         "call"
         "launcher"
-        "toggle"
-      ];
-      "Mod+A".action.spawn = [
-        ipcCmd
-        "ipc"
-        "call"
-        "controlCenter"
         "toggle"
       ];
       "Mod+Ctrl+Comma".action.spawn = [
