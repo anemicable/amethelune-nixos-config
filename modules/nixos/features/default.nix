@@ -2,7 +2,7 @@
 {
   imports = [
     ./gui
-    ./ai.nix
+    ./ai
     ./gaming.nix
     ./containers.nix
     ./qbittorrent.nix
