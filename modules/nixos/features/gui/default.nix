@@ -12,6 +12,7 @@ in
   imports = [
     ./display-manager.nix
     ./niri.nix
+    ./flatpak.nix
   ];
 
   options.amethelune.features.gui = {
@@ -43,6 +44,8 @@ in
       default = "dms-greeter";
       description = "Login display manager.";
     };
+
+    flatpak.enable = mkEnableOption "Declarative Flatpak runtime & sandboxed apps (nix-flatpak)";
   };
 
   config = lib.mkIf cfg.enable {

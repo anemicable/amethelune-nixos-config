@@ -24,6 +24,7 @@
         compositor = lib.mkDefault "niri";
         shell = lib.mkDefault "dms";
         displayManager = lib.mkDefault "dms-greeter";
+        flatpak.enable = lib.mkDefault true;
       };
       tailscale.enable = lib.mkDefault true;
       backups.borg.enable = lib.mkDefault true;

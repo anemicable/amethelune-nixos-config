@@ -19,6 +19,7 @@ inputs.nixpkgs.lib.nixosSystem {
     inputs.sops-nix.nixosModules.sops
     inputs.lanzaboote.nixosModules.lanzaboote
     inputs.niri.nixosModules.niri
+    inputs.nix-flatpak.nixosModules.nix-flatpak
 
     # Central overlays
     ../overlays
