@@ -196,6 +196,13 @@ in
         default = 8188;
         description = "Listening port for ComfyUI.";
       };
+
+      containerImage = mkOption {
+        type = types.nullOr types.str;
+        default = null;
+        example = "yanwk/comfyui-boot:rocm";
+        description = "Optional override for the ComfyUI OCI image (defaults to an accelerator-matched image).";
+      };
     };
 
     video = {

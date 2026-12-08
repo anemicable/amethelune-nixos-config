@@ -19,7 +19,9 @@ in
     ./chat.nix
     ./roleplay.nix
     ./voice.nix
+    ./media.nix
     ./client.nix
+    ./cli.nix
   ];
 
   config = lib.mkMerge [
