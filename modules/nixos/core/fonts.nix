@@ -21,16 +21,15 @@
 
     fontconfig.defaultFonts = {
       sansSerif = [
-        "Inter"
+        "DejaVu Sans"
         "Noto Sans CJK SC"
       ];
       serif = [
-        "Noto Serif"
+        "DejaVu Serif"
         "Noto Serif CJK SC"
       ];
       monospace = [
-        "Google Sans Code"
-        "Hack Nerd Font"
+        "DejaVu Sans Mono"
         "Noto Sans Mono CJK SC"
       ];
       emoji = [ "Noto Color Emoji" ];

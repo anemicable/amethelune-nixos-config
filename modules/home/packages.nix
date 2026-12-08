@@ -27,6 +27,7 @@ in
     ]
     ++ lib.optionals hasGui [
       # IDEs & databases
+      antigravity-hub
       jetbrains.pycharm
       dbeaver-bin
 
