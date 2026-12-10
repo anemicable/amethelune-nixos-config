@@ -225,7 +225,7 @@
   "frameCloseGaps": false,
   "frameLauncherEmergeSide": "top",
   "frameLauncherArcExtender": true,
-  "configVersion": 50,
+  "configVersion": 51,
   "radiusStrength": 38,
   "dockConfigs": [
     {

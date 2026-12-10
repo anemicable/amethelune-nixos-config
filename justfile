@@ -55,3 +55,7 @@ detect-specs-dry host=`hostname`:
 # Clone or update wallpapers repo into ~/Pictures/Wallpapers
 sync-wallpapers repo="git@github.com:mistflow/amethelune-wallpapers.git":
     if [ -d "$HOME/Pictures/Wallpapers/.git" ]; then git -C "$HOME/Pictures/Wallpapers" pull; else git clone "{{repo}}" "$HOME/Pictures/Wallpapers"; fi
+
+# Show categorized disk usage (e.g. `just disk-usage --details`, `just disk-usage --sudo`)
+disk-usage *args:
+    bash ./scripts/disk-usage.sh {{args}}

@@ -1,4 +1,5 @@
-_: {
+{ inputs, ... }:
+{
   # Centralized, documented overlays.
   # Keep each override scoped with a clear reason and removal condition.
   nixpkgs.overlays = [
@@ -7,6 +8,28 @@ _: {
       herdr-core = final.callPackage ../pkgs/herdr-core.nix { };
       herdr-app = final.callPackage ../pkgs/herdr-app.nix { };
     })
+
+    # Pull ollama 0.40.21+ from nixpkgs-unstable (pre-built on cache.nixos.org)
+    # until nixos-unstable catches up; required by qwen4:35b-a3b.
+    # Remove once nixos-unstable ships ollama >= 0.40.21.
+    (
+      final: _prev:
+      let
+        unstablePkgs = import inputs.nixpkgs-unstable {
+          inherit (final.stdenv.hostPlatform) system;
+          inherit (final) config;
+        };
+      in
+      {
+        inherit (unstablePkgs)
+          ollama
+          ollama-cpu
+          ollama-cuda
+          ollama-rocm
+          ollama-vulkan
+          ;
+      }
+    )
 
     # Workaround for nixpkgs rev c5553051 where discord 1.0.171 dropped the legacy
     # Linux module updater and crashes with "Cannot find module 'discord_desktop_core'".
