@@ -3,6 +3,7 @@
   imports = [
     ./gui
     ./ai
+    ./android.nix
     ./gaming.nix
     ./containers.nix
     ./qbittorrent.nix

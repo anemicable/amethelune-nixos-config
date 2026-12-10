@@ -59,3 +59,7 @@ sync-wallpapers repo="git@github.com:mistflow/amethelune-wallpapers.git":
 # Show categorized disk usage (e.g. `just disk-usage --details`, `just disk-usage --sudo`)
 disk-usage *args:
     bash ./scripts/disk-usage.sh {{args}}
+
+# Explore installed software by category & source (e.g. `just software -i`, `just software --gui`)
+software *args:
+    @python3 ./scripts/software.py {{args}}

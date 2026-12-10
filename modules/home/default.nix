@@ -16,6 +16,7 @@ in
     ./browsers/brave.nix
     ./browsers/chrome.nix
     ./browsers/vivaldi.nix
+    ./code/android.nix
     ./code/vscode.nix
     ./packages.nix
   ];

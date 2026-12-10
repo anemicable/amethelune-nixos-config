@@ -30,7 +30,7 @@ in
       # IDEs & databases
       antigravity-hub
       herdr-app
-      jetbrains.pycharm
+      pycharm
       dbeaver-bin
 
       # Browsers & media
