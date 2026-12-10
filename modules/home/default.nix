@@ -17,6 +17,7 @@ in
     ./browsers/chrome.nix
     ./browsers/vivaldi.nix
     ./code/android.nix
+    ./code/antigravity.nix
     ./code/vscode.nix
     ./code/vscodium.nix
     ./packages.nix

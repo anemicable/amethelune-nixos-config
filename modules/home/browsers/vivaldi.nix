@@ -18,7 +18,7 @@ let
     }:
     {
       inherit name comment;
-      exec = "vivaldi --user-data-dir=${configDir}/vivaldi-${id} %U";
+      exec = "vivaldi --user-data-dir=${configDir}/vivaldi-${id} --class=vivaldi-${id} %U";
       icon = "${flakeDir}/assets/icons/vivaldi-${id}.png";
       terminal = false;
       type = "Application";
@@ -26,6 +26,9 @@ let
         "Network"
         "WebBrowser"
       ];
+      settings = {
+        StartupWMClass = "vivaldi-${id}";
+      };
     };
 in
 {

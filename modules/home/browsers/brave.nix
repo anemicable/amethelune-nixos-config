@@ -25,7 +25,7 @@ in
       name = "Brave (Constellation)";
       genericName = "Web Browser";
       comment = "Hardened ephemeral browsing profile";
-      exec = "brave --user-data-dir=${configDir}/brave-constellation %U";
+      exec = "brave --user-data-dir=${configDir}/brave-constellation --class=brave-constellation %U";
       icon = "${flakeDir}/assets/icons/brave-constellation-profile.png";
       terminal = false;
       type = "Application";
@@ -34,7 +34,7 @@ in
         "WebBrowser"
       ];
       settings = {
-        StartupWMClass = "brave-browser";
+        StartupWMClass = "brave-constellation";
       };
     };
   };

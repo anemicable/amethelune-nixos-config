@@ -309,8 +309,28 @@
     ],
     "fontScale": 0.9,
     "motionDuration": 0,
-    "iconThemeDark": "Tela-nord",
+    "iconThemeDark": "Tela-black",
     "iconFolderRecolor": true,
+    "cursorSettings": {
+      "theme": "Qogir-Dark",
+      "size": 24,
+      "niri": {
+        "hideWhenTyping": false,
+        "hideAfterInactiveMs": 0
+      },
+      "hyprland": {
+        "hideOnKeyPress": false,
+        "hideOnTouch": false,
+        "inactiveTimeout": 0,
+        "warpOnMonitorChange": -1
+      },
+      "dwl": {
+        "cursorHideTimeout": 0
+      },
+      "mango": {
+        "cursorHideTimeout": 0
+      }
+    },
     "clockFormat": "24h",
     "clockDateFormat": "ddd d MMM yyyy",
     "useAutoLocation": true,

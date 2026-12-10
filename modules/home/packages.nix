@@ -22,7 +22,6 @@ in
     ]
     ++ lib.optionals hasGui [
       # Core IDEs, browsers, media & communication
-      antigravity-hub
       herdr-app
       firefox
       vlc

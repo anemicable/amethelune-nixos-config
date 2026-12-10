@@ -56,7 +56,7 @@ in
     xdg.desktopEntries.datamancy-code = {
       name = "Datamancy (VS Code)";
       genericName = "Career Code Editor";
-      exec = "${pkgs.vscode.fhs}/bin/code --profile datamancy %F";
+      exec = "${pkgs.vscode.fhs}/bin/code --profile datamancy --class=datamancy-code %F";
       icon = "${flakeDir}/assets/icons/datamancy-vscode.png";
       terminal = false;
       type = "Application";
@@ -68,6 +68,9 @@ in
         "text/plain"
         "inode/directory"
       ];
+      settings = {
+        StartupWMClass = "datamancy-code";
+      };
     };
 
     home = {

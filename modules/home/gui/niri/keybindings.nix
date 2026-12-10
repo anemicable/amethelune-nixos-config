@@ -22,6 +22,7 @@ in
       "Mod+Z".action.spawn = [
         "vivaldi"
         "--user-data-dir=${configDir}/vivaldi-moonflow"
+        "--class=vivaldi-moonflow"
       ];
       "Mod+G".action.spawn = [
         "flatpak"
@@ -35,6 +36,7 @@ in
         "code"
         "--profile"
         "datamancy"
+        "--class=datamancy-code"
       ];
       "Mod+V".action.spawn = [
         "codium"

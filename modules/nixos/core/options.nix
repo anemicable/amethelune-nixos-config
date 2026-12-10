@@ -151,6 +151,21 @@ in
 
     locale = {
       inputMethod.enable = mkEnableOption "fcitx5 Wayland input method (Chinese/Japanese/Korean)";
+
+      dynamicTimeZone = {
+        enable = mkOption {
+          type = types.bool;
+          default = true;
+          description = "Automatically update timezone on location changes while persisting the last known timezone across offline reboots.";
+        };
+
+        fallback = mkOption {
+          type = types.str;
+          default = "UTC";
+          example = "Asia/Bangkok";
+          description = "Initial fallback timezone used only before any timezone has been saved.";
+        };
+      };
     };
 
     hardware = {

@@ -12,7 +12,7 @@
   "dankLauncherV2ShowSourceBadges": false,
   "useAutoLocation": true,
   "networkPreference": "wifi",
-  "iconThemeDark": "Tela-nord",
+  "iconThemeDark": "Tela-black",
   "fontScale": 0.9,
   "acMonitorTimeout": 600,
   "acLockTimeout": 3600,
@@ -315,5 +315,25 @@
   "matugenSpec": "2025",
   "avatarRing": "primary",
   "appLauncherIconColumns": 5,
-  "launcherEnterAction": "launch"
+  "launcherEnterAction": "launch",
+  "cursorSettings": {
+    "theme": "Qogir-Dark",
+    "size": 24,
+    "niri": {
+      "hideWhenTyping": false,
+      "hideAfterInactiveMs": 0
+    },
+    "hyprland": {
+      "hideOnKeyPress": false,
+      "hideOnTouch": false,
+      "inactiveTimeout": 0,
+      "warpOnMonitorChange": -1
+    },
+    "dwl": {
+      "cursorHideTimeout": 0
+    },
+    "mango": {
+      "cursorHideTimeout": 0
+    }
+  }
 }
