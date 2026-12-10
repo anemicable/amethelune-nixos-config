@@ -35,7 +35,7 @@ in
             SavePath = "/srv/torrents";
             TempPathEnabled = true;
             TempPath = "/srv/torrents/.incomplete";
-            ScanDirV2 = ''{"/home/${user}/Downloads/Torrents/Incoming": 1}'';
+            ScanDirV2 = ''{"/srv/torrents/Incoming": 1}'';
             DeleteTorrentFilesOnCompletion = true;
           };
         };
