@@ -33,6 +33,28 @@ in
         "personal-github-name".owner = user;
         "professional-github-name".owner = user;
       };
+
+      templates = {
+        "git-identity-personal" = {
+          owner = user;
+          mode = "0400";
+          content = ''
+            [user]
+              name = ${config.sops.placeholder."personal-github-name"}
+              email = ${config.sops.placeholder."personal-email"}
+          '';
+        };
+
+        "git-identity-professional" = {
+          owner = user;
+          mode = "0400";
+          content = ''
+            [user]
+              name = ${config.sops.placeholder."professional-github-name"}
+              email = ${config.sops.placeholder."professional-email"}
+          '';
+        };
+      };
     };
   };
 }

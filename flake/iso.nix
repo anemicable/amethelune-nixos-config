@@ -21,6 +21,8 @@
             settings.PermitRootLogin = "prohibit-password";
           };
 
+          users.users.root.openssh.authorizedKeys.keys = import ../lib/keys.nix;
+
           environment.systemPackages = with pkgs; [
             git
             neovim

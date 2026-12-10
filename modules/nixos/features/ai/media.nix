@@ -15,6 +15,7 @@ let
     configured = cfg.acceleration;
   };
   resolved = aiLib.resolveModes { inherit cfg specs; };
+  effectiveVram = aiLib.effectiveVramGB specs;
 
   enabled = resolved.image != "off" || resolved.video != "off";
   isHeavy = resolved.image == "heavy" || resolved.video != "off";
@@ -40,7 +41,7 @@ let
       "--port"
       (toString cfg.image.port)
     ]
-    ++ lib.optionals (isHeavy && specs.vramGB >= 24) [ "--highvram" ]
+    ++ lib.optionals (isHeavy && effectiveVram >= 24) [ "--highvram" ]
   );
 in
 {

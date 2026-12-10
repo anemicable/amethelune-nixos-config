@@ -8,7 +8,7 @@ in
     services.openssh = {
       enable = true;
       # When tailscaleOnly = true, port 22 stays closed on public interfaces
-      # while remaining reachable on trusted `tailscale0`.
+      # and is explicitly opened only on `tailscale0` below.
       openFirewall = !cfg.tailscaleOnly;
 
       settings = {
@@ -20,5 +20,8 @@ in
         AllowUsers = [ user ];
       };
     };
+
+    networking.firewall.interfaces.tailscale0.allowedTCPPorts =
+      lib.mkIf config.amethelune.features.tailscale.enable config.services.openssh.ports;
   };
 }

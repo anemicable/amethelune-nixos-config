@@ -14,12 +14,24 @@ rec {
     else
       "cpu";
 
+  # Effective GPU-addressable memory in GiB.
+  # Unified-memory APUs (e.g. AMD Strix Halo) can address ~75% of system RAM via GTT
+  # even when static BIOS UMA carveout (`vramGB`) is kept small (1-4 GiB).
+  effectiveVramGB =
+    specs:
+    if specs.gpu == "none" then
+      0
+    else if specs.unifiedMemory then
+      lib.max specs.vramGB ((specs.ramGB * 3) / 4)
+    else
+      specs.vramGB;
+
   # Derive a coarse hardware capability tier from host specs.
   # Used to resolve `"auto"` category modes and select appropriate model sizes.
   resolveHardwareTier =
     specs:
     let
-      vram = if specs.gpu == "none" then 0 else specs.vramGB;
+      vram = effectiveVramGB specs;
       totalPool = specs.ramGB + specs.vramGB;
     in
     if vram >= 48 || (specs.unifiedMemory && totalPool >= 96) then
@@ -37,7 +49,7 @@ rec {
   resolveModes =
     { cfg, specs }:
     let
-      vram = if specs.gpu == "none" then 0 else specs.vramGB;
+      vram = effectiveVramGB specs;
 
       resolveAuto =
         {

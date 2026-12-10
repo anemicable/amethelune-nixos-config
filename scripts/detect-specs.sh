@@ -95,11 +95,11 @@ elif command -v lspci >/dev/null 2>&1 && lspci | grep -qiE 'thunderbolt|usb4'; t
   HAS_TB="true"
 fi
 
-# 5. Unified / shared memory APU heuristic (e.g. AMD Strix Halo with large UMA carveout)
+# 5. Unified / shared memory APU heuristic (e.g. AMD Strix Halo with static carveout or dynamic GTT)
 UNIFIED_MEM="false"
 if [[ "$CPU_VENDOR" == "amd" && "$GPU_VENDOR" == "amd" ]]; then
   gpu_count=$(lspci 2>/dev/null | grep -icE 'vga|3d|display' || echo 0)
-  if (( gpu_count == 1 && VRAM_GB >= 16 )); then
+  if (( gpu_count == 1 && (VRAM_GB >= 16 || (VRAM_GB > 0 && VRAM_GB <= 4 && RAM_GB >= 64)) )); then
     UNIFIED_MEM="true"
   fi
 fi

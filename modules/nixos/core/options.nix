@@ -99,6 +99,54 @@ in
         default = "/home/${config.amethelune.user.name}/Dev/amethelune-nixos-config";
         description = "Path to the Amethelune flake repository (used by nh).";
       };
+
+      authorizedKeys = mkOption {
+        type = types.listOf types.str;
+        default = import ../../../lib/keys.nix;
+        description = "SSH public keys authorized for the primary user.";
+      };
+
+      workDirs = mkOption {
+        type = types.listOf types.str;
+        default = [ "~/Dev/work/" ];
+        description = "Git directory prefixes that switch to the professional SOPS Git identity.";
+      };
+    };
+
+    fonts = {
+      extended = mkOption {
+        type = types.bool;
+        default = true;
+        description = "Install the full extended UI, Nerd Font, and CJK font collection.";
+      };
+    };
+
+    nix.remoteBuilder = {
+      enable = mkEnableOption "Offload heavy Nix builds to a remote Amethelune host over SSH/Tailscale";
+
+      hostName = mkOption {
+        type = types.str;
+        default = "moonbox";
+        description = "Tailscale hostname or IP of the remote Nix build host.";
+      };
+
+      sshUser = mkOption {
+        type = types.str;
+        default = config.amethelune.user.name;
+        description = "SSH user on the remote build host (must be in nix.settings.trusted-users).";
+      };
+
+      sshKey = mkOption {
+        type = types.str;
+        default = "/root/.ssh/id_ed25519";
+        description = "Root-readable SSH private key used by nix-daemon to connect to the remote builder.";
+      };
+
+      maxJobs = mkOption {
+        type = types.int;
+        default = 8;
+        description = "Maximum parallel builds dispatched to the remote builder.";
+      };
     };
 
     locale = {
@@ -157,6 +205,20 @@ in
           default = "scx_lavd";
           description = "sched_ext scheduler algorithm.";
         };
+      };
+    };
+
+    features.apps = {
+      heavyIdes.enable = mkOption {
+        type = types.bool;
+        default = true;
+        description = "Install heavy desktop IDEs and database GUIs (PyCharm, DBeaver).";
+      };
+
+      office.enable = mkOption {
+        type = types.bool;
+        default = true;
+        description = "Install the LibreOffice desktop suite.";
       };
     };
   };

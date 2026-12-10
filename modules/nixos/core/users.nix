@@ -32,6 +32,7 @@ in
         # Use SOPS secret when enabled; fall back to a dev password for VM/bootstrap testing.
         hashedPasswordFile = lib.mkIf useSops config.sops.secrets."${user}_password".path;
         initialPassword = lib.mkIf (!useSops) "changeme";
+        openssh.authorizedKeys.keys = config.amethelune.user.authorizedKeys;
       };
     };
   };
