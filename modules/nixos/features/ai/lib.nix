@@ -100,6 +100,7 @@ rec {
           standard = [ "qwen3:14b" ];
           heavy = [ "qwen3:32b" ];
           unified-max = [
+            "qwen4:35b-a3b"
             "qwen3:30b-a3b"
             "qwen3:32b"
           ];
