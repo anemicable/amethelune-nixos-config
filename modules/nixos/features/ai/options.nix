@@ -61,6 +61,8 @@ in
         example = "moonbox";
         description = "Tailscale hostname or IP of the primary AI provider host.";
       };
+
+      https = mkEnableOption "Use HTTPS MagicDNS URLs when the remote AI provider enables tailscale.https";
     };
 
     text = {

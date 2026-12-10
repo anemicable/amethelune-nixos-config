@@ -142,7 +142,8 @@
       "shadowCustomColor": "#000000",
       "clickThrough": false,
       "followInterfaceStyle": true,
-      "widgetFollowInterfaceStyle": true
+      "widgetFollowInterfaceStyle": true,
+      "dot": false
     }
   ],
   "desktopWidgetInstances": [
@@ -309,5 +310,10 @@
   "interfaceStyle": "expressive",
   "audioMono": false,
   "iconFolderRecolor": true,
-  "matugenSourceMode": "colorful"
+  "matugenSourceMode": "darkness",
+  "matugenSmartMode": true,
+  "matugenSpec": "2025",
+  "avatarRing": "primary",
+  "appLauncherIconColumns": 5,
+  "launcherEnterAction": "launch"
 }

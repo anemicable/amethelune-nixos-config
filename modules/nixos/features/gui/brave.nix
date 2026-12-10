@@ -5,6 +5,17 @@
 }:
 let
   cfg = config.amethelune.features.gui;
+  aiClient = config.amethelune.features.ai.client;
+  remote = aiClient.remoteHost;
+  httpAllowlist = lib.unique (
+    [
+      "localhost"
+      "127.0.0.1"
+      config.amethelune.host.name
+    ]
+    ++ lib.optional (aiClient.enable && remote != null && remote != "") remote
+    ++ lib.optional config.amethelune.features.tailscale.enable "[*.]ts.net"
+  );
 in
 {
   config = lib.mkIf cfg.enable {
@@ -30,11 +41,7 @@ in
 
       # Network & isolation hardening
       HttpsOnlyMode = "force_enabled";
-      HttpAllowlist = [
-        "localhost"
-        "127.0.0.1"
-        config.amethelune.host.name
-      ];
+      HttpAllowlist = httpAllowlist;
       WebRtcIPHandling = "disable_non_proxied_udp";
       SitePerProcess = true;
       NetworkPredictionOptions = 2;

@@ -6,6 +6,7 @@
     client = {
       enable = lib.mkDefault true;
       remoteHost = lib.mkDefault "moonbox";
+      https = lib.mkDefault false;
     };
 
     text.mode = lib.mkDefault "off";

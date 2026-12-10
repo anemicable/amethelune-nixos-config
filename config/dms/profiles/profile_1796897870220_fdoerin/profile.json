@@ -36,8 +36,11 @@
     "currentThemeName": "dynamic",
     "currentThemeCategory": "dynamic",
     "matugenScheme": "scheme-neutral",
-    "matugenSourceMode": "colorful",
+    "matugenSmartMode": true,
+    "matugenSourceMode": "darkness",
+    "matugenSpec": "2025",
     "radiusStrength": 38,
+    "avatarRing": "primary",
     "barConfigs": [
       {
         "id": "default",
@@ -150,7 +153,8 @@
         "shadowCustomColor": "#000000",
         "clickThrough": false,
         "followInterfaceStyle": true,
-        "widgetFollowInterfaceStyle": true
+        "widgetFollowInterfaceStyle": true,
+        "dot": false
       }
     ],
     "connectedFrameBarStyleBackups": {

@@ -191,11 +191,12 @@ let
 
         case "''${1:-status}" in
           urls)
-            FQDN="$(${tailscaleBin} status --json 2>/dev/null | ${jqBin} -r --arg h "$REMOTE" '(.Peer // {})[] | select(.HostName == $h or (.DNSName | startswith($h + "."))) | .DNSName | rtrimstr(".")' | head -n1 || true)"
-            if [ -n "$FQDN" ]; then
-              WEB_BASE="https://$FQDN"
-            else
-              WEB_BASE="http://$REMOTE"
+            WEB_BASE="http://$REMOTE"
+            if [ "${if cfg.client.https then "1" else "0"}" = "1" ]; then
+              FQDN="$(${tailscaleBin} status --json 2>/dev/null | ${jqBin} -r --arg h "$REMOTE" '(.Peer // {})[] | select(.HostName == $h or (.DNSName | startswith($h + "."))) | .DNSName | rtrimstr(".")' | head -n1 || true)"
+              if [ -n "$FQDN" ]; then
+                WEB_BASE="https://$FQDN"
+              fi
             fi
             echo "Remote AI provider: $REMOTE (via Tailscale)"
             echo "  Ollama API:   http://$REMOTE:${toString cfg.text.port}"
