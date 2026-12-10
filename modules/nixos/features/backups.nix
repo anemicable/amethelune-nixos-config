@@ -24,6 +24,10 @@ in
         assertion = config.amethelune.features.security.sops.enable;
         message = "amethelune.features.backups.borg requires amethelune.features.security.sops.enable = true.";
       }
+      {
+        assertion = config.amethelune.preservation.enable;
+        message = "amethelune.features.backups.borg backs up /persist and requires amethelune.preservation.enable = true.";
+      }
     ];
 
     # All backup URLs, host fingerprints, passphrases, and SSH keys stay encrypted in SOPS
@@ -42,7 +46,7 @@ in
       };
       "borg/known-hosts" = {
         owner = "root";
-        mode = "0404";
+        mode = "0400";
       };
     };
 
@@ -74,9 +78,9 @@ in
         # Borg's own cache/state
         "/persist/var/lib/borg"
 
-        # Heavy re-downloadable system/service data
+        # Heavy re-downloadable or high-churn system/service data
+        "/persist/var/log"
         "/persist/var/lib/ollama"
-        "/persist/var/lib/comfyui"
         "/persist/var/lib/docker"
         "/persist/var/lib/containers"
         "/persist/srv/torrents"

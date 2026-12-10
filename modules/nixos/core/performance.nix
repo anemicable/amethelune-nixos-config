@@ -21,7 +21,7 @@ in
 
   # SSD trim & Btrfs background scrub
   services.fstrim.enable = true;
-  services.btrfs.autoScrub = {
+  services.btrfs.autoScrub = lib.mkIf config.amethelune.storage.enable {
     enable = true;
     interval = "monthly";
     fileSystems = [ "/persist" ];

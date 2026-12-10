@@ -41,7 +41,10 @@ in
     ]
     ++ lib.optionals cfg.plymouth [ "splash" ];
 
-    tmp.cleanOnBoot = true;
+    tmp = {
+      useTmpfs = lib.mkDefault true;
+      tmpfsSize = lib.mkDefault "50%";
+    };
   };
 
   # Don't block boot waiting for network

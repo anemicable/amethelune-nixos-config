@@ -42,6 +42,30 @@ inputs.nixpkgs.lib.nixosSystem {
       }
     )
 
+    # Throwaway QEMU VM overrides (`just vm <host>`): bypass Disko, impermanence,
+    # and SOPS so test VMs boot cleanly with the fallback `changeme` password.
+    (
+      { lib, ... }:
+      {
+        virtualisation.vmVariant = {
+          virtualisation = {
+            memorySize = lib.mkDefault 4096;
+            cores = lib.mkDefault 4;
+          };
+
+          amethelune = {
+            storage.enable = lib.mkForce false;
+            preservation.enable = lib.mkForce false;
+            boot.secureBoot = lib.mkForce false;
+            features = {
+              security.sops.enable = lib.mkForce false;
+              backups.borg.enable = lib.mkForce false;
+            };
+          };
+        };
+      }
+    )
+
     # Host-specific entrypoint
     ../hosts/${hostname}
   ]

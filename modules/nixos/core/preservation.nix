@@ -16,6 +16,10 @@ in
             directory = "/var/lib";
             inInitrd = true;
           }
+          {
+            directory = "/var/log";
+            inInitrd = true;
+          }
         ];
 
         files = [
@@ -37,6 +41,9 @@ in
       ];
       neededForBoot = false;
     };
+
+    # Cap persistent journal size so /persist/var/log/journal stays bounded
+    services.journald.extraConfig = lib.mkDefault "SystemMaxUse=500M";
 
     systemd.suppressedSystemUnits = [ "systemd-machine-id-commit.service" ];
   };
