@@ -12,7 +12,7 @@
   "dankLauncherV2ShowSourceBadges": false,
   "useAutoLocation": true,
   "networkPreference": "wifi",
-  "iconThemeDark": "Adwaita",
+  "iconThemeDark": "Tela-nord",
   "fontScale": 0.9,
   "acMonitorTimeout": 600,
   "acLockTimeout": 3600,
@@ -308,6 +308,6 @@
   "motionDuration": 0,
   "interfaceStyle": "expressive",
   "audioMono": false,
-  "iconFolderRecolor": false,
+  "iconFolderRecolor": true,
   "matugenSourceMode": "colorful"
 }

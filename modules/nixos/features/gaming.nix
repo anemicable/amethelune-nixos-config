@@ -21,6 +21,32 @@ in
   config = lib.mkIf cfg.enable {
     programs.steam = {
       enable = true;
+      package = pkgs.steam.override {
+        extraPkgs =
+          p:
+          let
+            # ncurses symlinks libtinfo.so.6 -> libncursesw.so.6 (SONAME libncursesw.so.6),
+            # so ldconfig skips indexing libtinfo.so.6 in steam-run's FHS ld.so.cache.
+            libtinfo = lib.hiPrio (
+              p.runCommand "libtinfo-soname"
+                {
+                  nativeBuildInputs = [ p.patchelf ];
+                }
+                ''
+                  mkdir -p $out/lib
+                  cp -L ${p.ncurses}/lib/libncursesw.so.6 $out/lib/libtinfo.so.6
+                  chmod +w $out/lib/libtinfo.so.6
+                  patchelf --set-soname libtinfo.so.6 $out/lib/libtinfo.so.6
+                ''
+            );
+          in
+          with p;
+          [
+            libGLU
+            ncurses
+            libtinfo
+          ];
+      };
       gamescopeSession.enable = true;
       remotePlay.openFirewall = true;
       localNetworkGameTransfers.openFirewall = true;
