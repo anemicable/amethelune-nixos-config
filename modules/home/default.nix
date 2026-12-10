@@ -18,6 +18,7 @@ in
     ./browsers/vivaldi.nix
     ./code/android.nix
     ./code/vscode.nix
+    ./code/vscodium.nix
     ./packages.nix
   ];
 
