@@ -82,6 +82,12 @@ in
       };
     };
 
+    # Ensure USB HID drivers are available in initrd for FIDO2 security keys & USB keyboards
+    boot.initrd.availableKernelModules = lib.optionals cfg.fido2Unlock [
+      "usbhid"
+      "hid_generic"
+    ];
+
     fileSystems."/nix".neededForBoot = true;
     fileSystems."/persist".neededForBoot = true;
   };
