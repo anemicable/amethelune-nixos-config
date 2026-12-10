@@ -68,7 +68,20 @@ in
     environment.systemPackages = with pkgs; [
       xwayland
       wayland-utils
+
+      # Icon themes (Material, modern & fallback)
       adwaita-icon-theme
+      morewaita-icon-theme
+      hicolor-icon-theme
+      papirus-icon-theme
+      tela-icon-theme
+      tela-circle-icon-theme
+      colloid-icon-theme
+      qogir-icon-theme
+      fluent-icon-theme
+      kora-icon-theme
+      whitesur-icon-theme
+      kdePackages.breeze-icons
     ];
   };
 }

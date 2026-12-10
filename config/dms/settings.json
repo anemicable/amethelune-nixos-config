@@ -1,7 +1,7 @@
 {
   "currentThemeName": "dynamic",
   "currentThemeCategory": "dynamic",
-  "matugenScheme": "scheme-vibrant",
+  "matugenScheme": "scheme-neutral",
   "clockFormat": "24h",
   "wallpaperFillMode": "Fill",
   "appIdSubstitutions": [],
@@ -306,6 +306,8 @@
     "niri"
   ],
   "motionDuration": 0,
-  "interfaceStyle": "classic",
-  "audioMono": false
+  "interfaceStyle": "expressive",
+  "audioMono": false,
+  "iconFolderRecolor": false,
+  "matugenSourceMode": "colorful"
 }
