@@ -18,6 +18,7 @@
     fzf
     bat
     eza
+    jq
     tree
     unzip
     p7zip

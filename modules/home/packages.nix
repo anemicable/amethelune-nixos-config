@@ -6,19 +6,13 @@
 }:
 let
   hasGui = osConfig.amethelune.features.gui.enable;
+  inherit (osConfig.amethelune.features) apps;
 in
 {
   home.packages =
     with pkgs;
     [
-      # Core CLI & Python toolchain
-      ripgrep
-      fd
-      bat
-      eza
-      btop
-      jq
-      neovim
+      # Python toolchain & user CLI utilities (core CLI lives in modules/nixos/core/packages.nix)
       python312
       poetry
       ruff
@@ -27,24 +21,22 @@ in
       herdr-core
     ]
     ++ lib.optionals hasGui [
-      # IDEs & databases
+      # Core IDEs, browsers, media & communication
       antigravity-hub
       herdr-app
-      pycharm
-      dbeaver-bin
-
-      # Browsers & media
       firefox
       vlc
       feh
-
-      # Communication & office
       telegram-desktop
       discord
-      libreoffice
-
-      # Desktop helpers
       libnotify
       quickshell
+    ]
+    ++ lib.optionals (hasGui && apps.heavyIdes.enable) [
+      pycharm
+      dbeaver-bin
+    ]
+    ++ lib.optionals (hasGui && apps.office.enable) [
+      libreoffice
     ];
 }

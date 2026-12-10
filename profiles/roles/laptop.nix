@@ -11,6 +11,8 @@
 
     features = {
       gaming.enable = lib.mkDefault true;
+      android.studio.enable = lib.mkDefault false;
+      apps.heavyIdes.enable = lib.mkDefault false;
     };
   };
 }

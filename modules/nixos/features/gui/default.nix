@@ -47,6 +47,12 @@ in
     };
 
     flatpak.enable = mkEnableOption "Declarative Flatpak runtime & sandboxed apps (nix-flatpak)";
+
+    extraIconThemes = mkOption {
+      type = types.bool;
+      default = true;
+      description = "Install the extended third-party icon theme pack alongside Tela, Adwaita, and Breeze.";
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -65,23 +71,28 @@ in
     };
 
     # Shared Wayland & desktop plumbing
-    environment.systemPackages = with pkgs; [
-      xwayland
-      wayland-utils
+    environment.systemPackages =
+      with pkgs;
+      [
+        xwayland
+        wayland-utils
 
-      # Icon themes (Material, modern & fallback)
-      adwaita-icon-theme
-      morewaita-icon-theme
-      hicolor-icon-theme
-      papirus-icon-theme
-      tela-icon-theme
-      tela-circle-icon-theme
-      colloid-icon-theme
-      qogir-icon-theme
-      fluent-icon-theme
-      kora-icon-theme
-      whitesur-icon-theme
-      kdePackages.breeze-icons
-    ];
+        # Core & active DMS icon themes (always present when GUI is enabled)
+        adwaita-icon-theme
+        hicolor-icon-theme
+        tela-icon-theme
+        kdePackages.breeze-icons
+      ]
+      ++ lib.optionals cfg.extraIconThemes [
+        # Extended icon theme collection
+        morewaita-icon-theme
+        papirus-icon-theme
+        tela-circle-icon-theme
+        colloid-icon-theme
+        qogir-icon-theme
+        fluent-icon-theme
+        kora-icon-theme
+        whitesur-icon-theme
+      ];
   };
 }

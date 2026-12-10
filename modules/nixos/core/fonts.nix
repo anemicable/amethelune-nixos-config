@@ -1,58 +1,71 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  inherit (config.amethelune.fonts) extended;
+in
 {
   fonts = {
     enableDefaultPackages = true;
 
-    packages = with pkgs; [
-      # Material Design & popular modern UI fonts
-      inter
-      roboto
-      roboto-flex
-      roboto-serif
-      roboto-mono
-      plus-jakarta-sans
-      rubik
-      lexend
-      poppins
-      dm-sans
-      figtree
-      montserrat
-      open-sans
-      ibm-plex
-      geist-font
-      ubuntu-sans
-      ubuntu-sans-mono
+    packages =
+      with pkgs;
+      [
+        # Core UI, Ghostty terminal, icon & Unicode/emoji fonts (always present)
+        inter
+        nerd-fonts.hack
+        nerd-fonts.symbols-only
+        material-symbols
+        noto-fonts
+        noto-fonts-cjk-sans
+        noto-fonts-color-emoji
+      ]
+      ++ lib.optionals extended [
+        # Extended Material Design & popular modern UI fonts
+        roboto
+        roboto-flex
+        roboto-serif
+        roboto-mono
+        plus-jakarta-sans
+        rubik
+        lexend
+        poppins
+        dm-sans
+        figtree
+        montserrat
+        open-sans
+        ibm-plex
+        geist-font
+        ubuntu-sans
+        ubuntu-sans-mono
 
-      # Code & Nerd Fonts
-      googlesans-code
-      nerd-fonts.googlesanscode
-      hack-font
-      nerd-fonts.hack
-      jetbrains-mono
-      nerd-fonts.jetbrains-mono
-      fira-code
-      nerd-fonts.fira-code
-      cascadia-code
-      nerd-fonts.caskaydia-cove
-      monaspace
-      nerd-fonts.monaspace
-      nerd-fonts.geist-mono
-      nerd-fonts.roboto-mono
-      nerd-fonts.iosevka
-      nerd-fonts.symbols-only
+        # Extended code & Nerd Fonts
+        googlesans-code
+        nerd-fonts.googlesanscode
+        hack-font
+        jetbrains-mono
+        nerd-fonts.jetbrains-mono
+        fira-code
+        nerd-fonts.fira-code
+        cascadia-code
+        nerd-fonts.caskaydia-cove
+        monaspace
+        nerd-fonts.monaspace
+        nerd-fonts.geist-mono
+        nerd-fonts.roboto-mono
+        nerd-fonts.iosevka
 
-      # Material & UI icon fonts
-      material-symbols
-      material-design-icons
-      material-icons
-      font-awesome
+        # Extended Material & UI icon fonts
+        material-design-icons
+        material-icons
+        font-awesome
 
-      # Broad Unicode, CJK & emoji coverage
-      noto-fonts
-      noto-fonts-cjk-sans
-      noto-fonts-cjk-serif
-      noto-fonts-color-emoji
-    ];
+        # Extended CJK serif coverage
+        noto-fonts-cjk-serif
+      ];
 
     fontconfig.defaultFonts = {
       sansSerif = [
