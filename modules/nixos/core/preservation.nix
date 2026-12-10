@@ -43,7 +43,7 @@ in
     };
 
     # Cap persistent journal size so /persist/var/log/journal stays bounded
-    services.journald.extraConfig = lib.mkDefault "SystemMaxUse=500M";
+    services.journald.settings.Journal.SystemMaxUse = lib.mkDefault "500M";
 
     systemd.suppressedSystemUnits = [ "systemd-machine-id-commit.service" ];
   };
