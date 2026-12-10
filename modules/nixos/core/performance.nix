@@ -1,6 +1,8 @@
 { config, lib, ... }:
 let
   cfg = config.amethelune.performance;
+  hasGui = config.amethelune.features.gui.enable;
+  inherit (config.amethelune.host) formFactor;
 in
 {
   # Compressed in-RAM swap (dramatically improves responsiveness under heavy builds/AI)
@@ -36,7 +38,7 @@ in
     "net.ipv4.tcp_congestion_control" = "bbr";
   };
 
-  # Laptop vs Desktop power management
-  services.upower.enable = config.amethelune.host.formFactor == "laptop";
-  services.power-profiles-daemon.enable = config.amethelune.host.formFactor == "laptop";
+  # UPower (laptop battery + Bluetooth peripheral battery levels) & CPU power profiles
+  services.upower.enable = lib.mkDefault (formFactor == "laptop" || hasGui);
+  services.power-profiles-daemon.enable = lib.mkDefault (formFactor != "server");
 }
