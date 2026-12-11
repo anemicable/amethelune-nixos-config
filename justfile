@@ -65,24 +65,29 @@ software *args:
     @python3 ./scripts/software.py {{args}}
 
 # Interactive WireGuard VPN manager (or pass: add, sync, up, down, status, remove, autoconnect, ip)
+[positional-arguments]
 vpn *args:
-    @python3 ./scripts/vpn.py {{args}}
+    @python3 ./scripts/vpn.py "$@"
 
 # Interactively import a new WireGuard .conf connection (e.g. `just vpn-add ~/Downloads/sg.conf`)
+[positional-arguments]
 vpn-add *args:
-    @python3 ./scripts/vpn.py add {{args}}
+    @python3 ./scripts/vpn.py add "$@"
 
 # Decrypt secrets/vpn/*.json via SOPS and import profiles into NetworkManager (pass `--force` to overwrite)
+[positional-arguments]
 vpn-sync *args:
-    @python3 ./scripts/vpn.py sync {{args}}
+    @python3 ./scripts/vpn.py sync "$@"
 
 # Connect or switch WireGuard VPN profile (interactive picker if name omitted)
+[positional-arguments]
 vpn-up *args:
-    @python3 ./scripts/vpn.py up {{args}}
+    @python3 ./scripts/vpn.py up "$@"
 
 # Disconnect active WireGuard VPN tunnel(s)
+[positional-arguments]
 vpn-down *args:
-    @python3 ./scripts/vpn.py down {{args}}
+    @python3 ./scripts/vpn.py down "$@"
 
 # Show saved WireGuard VPN profiles and active tunnel status
 vpn-status:
