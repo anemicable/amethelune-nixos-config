@@ -50,6 +50,64 @@ just iso
 just switch
 ```
 
+## Command Reference
+
+> **Tip:** The `just` wrapper in `modules/home/cli/terminal.nix` automatically falls back to this repo's `justfile` from **any directory** (when no local `justfile` is present). Run `just` with no arguments to list all recipes, or `ai help` for AI commands.
+
+### System & Flake (`just` / `nh`)
+
+| Command | Description |
+| :--- | :--- |
+| `just` | List all available `justfile` recipes |
+| `just switch [host]` | Rebuild and switch host via `nh` (alias: `rebuild`) |
+| `just test [host]` | Apply config temporarily without adding a boot entry |
+| `just build [host]` | Build system config without switching |
+| `just update` / `just bump <input>` | Update all flake inputs or a single input (e.g. `nixpkgs`) |
+| `just fmt` / `just check` | Format (`treefmt`) and run full flake checks (`statix`, `deadnix`, eval) |
+| `just clean` | Prune old generations (`nh clean all --keep 5`) |
+| `just vm [host]` | Build a throwaway QEMU VM to test changes safely |
+| `just iso` | Build the custom installer ISO (`disko` + `sops`) |
+
+### Hardware & Utilities
+
+| Command | Description |
+| :--- | :--- |
+| `just detect-specs [host]` | Detect GPU/RAM/VRAM and write `hosts/<host>/specs.nix` (`detect-specs-dry` to preview) |
+| `just disk-usage [--details] [--sudo]` | Show categorized disk usage |
+| `just software [-i] [--gui]` | Explore installed packages by category & source |
+| `just sync-wallpapers` | Clone or pull `~/Pictures/Wallpapers` |
+| `scrub-torrents [-n] [-v]` | Move `.torrent` files out of `~/Downloads` (also runs automatically via systemd) |
+
+### VPN (WireGuard via NetworkManager)
+
+| Command | Description |
+| :--- | :--- |
+| `just vpn` | Interactive WireGuard VPN manager |
+| `just vpn-add <file.conf>` | Import a WireGuard `.conf` profile |
+| `just vpn-sync [--force]` | Decrypt `secrets/vpn/*.json` via SOPS and sync into NetworkManager |
+| `just vpn-up [profile]` | Connect or switch VPN profile (interactive picker if omitted) |
+| `just vpn-down` | Disconnect active WireGuard tunnel(s) |
+| `just vpn-status` | Show saved profiles and active tunnel status |
+
+### AI Stack (`ai` CLI)
+
+| Command | Description |
+| :--- | :--- |
+| `ai status` / `ai urls` | Show active AI services & URLs (`urls` on remote client hosts) |
+| `ai mode <code\|roleplay\|image\|studio\|off>` | Switch active AI workflow at runtime to free/allocate VRAM |
+| `ai start\|stop <text\|chat\|roleplay\|voice\|image\|video\|all>` | Start or stop an individual AI service group |
+| `ai pull` | Pull spec-curated Ollama models |
+| `ai pull-video [pack...]` | Download curated ComfyUI video packs (`--list` to inspect packs) |
+| `ai help` | Show CLI help in the terminal |
+
+### Backups & Cloud
+
+| Command | Description |
+| :--- | :--- |
+| `borg-backup` | Trigger an immediate encrypted Borg backup of `/persist` |
+| `borg-backup-log` | Tail live logs of the Borg backup systemd job |
+| `systemctl --user status rclone-gdrive` | Check the Google Drive FUSE mount (`~/GoogleDrive`) |
+
 ## AI System
 
 Amethelune includes a hardware-aware, modular AI stack under `modules/nixos/features/ai/` with two ready-made profiles under `profiles/ai/`:
@@ -61,11 +119,16 @@ Modes set to `"auto"` resolve automatically from `amethelune.host.specs` (GPU ve
 
 ### Running & Managing AI Services
 
-Models are **not** downloaded during `nixos-rebuild` (`autoPullModels` defaults to `false`). Pull the curated Ollama models on demand, and switch workflows at runtime with the `ai` CLI:
+Models are **not** downloaded during `nixos-rebuild` (`autoPullModels` defaults to `false`). Pull curated Ollama or ComfyUI video models on demand, and switch workflows at runtime with the `ai` CLI (run `ai help` or `ai pull-video --help` anytime in the terminal):
 
 ```bash
 # Download the spec-curated Ollama models for this host
 ai pull
+
+# Download curated ComfyUI video model packs (defaults: ltx-video + wan22-5b)
+ai pull-video
+ai pull-video --list          # list available packs & defaults
+ai pull-video wan22-14b       # pull a specific pack on demand
 
 # Show active services and URLs (`ai urls` on client hosts)
 ai status
@@ -73,13 +136,13 @@ ai status
 # Switch active workflow at runtime (frees VRAM from unused services)
 ai mode code       # text + chat (Open WebUI + SearXNG)
 ai mode roleplay   # text + roleplay (SillyTavern) + voice + image
-ai mode image      # ComfyUI only
+ai mode image      # ComfyUI only (image & video)
 ai mode studio     # all enabled AI services
 ai mode off        # stop all AI services (e.g. for gaming)
 
 # Start or stop a single category
-ai start <text|chat|roleplay|voice|image|all>
-ai stop  <text|chat|roleplay|voice|image|all>
+ai start <text|chat|roleplay|voice|image|video|all>
+ai stop  <text|chat|roleplay|voice|image|video|all>
 ```
 
 ### Customizing the AI Config
@@ -93,6 +156,9 @@ ai stop  <text|chat|roleplay|voice|image|all>
       extraModels = [ "deepseek-r1:32b" ];
       # autoPullModels = true; # pull via systemd instead of `ai pull`
       # keepAlive = "15m";
+    };
+    video = {
+      modelPacks = [ "ltx-video" "wan22-5b" ]; # or include "wan22-14b"
     };
     # rocmOverrideGfx = "11.5.1"; # if needed for AMD ROCm GPUs/APUs
   };
