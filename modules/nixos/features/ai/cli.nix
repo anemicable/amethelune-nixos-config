@@ -163,7 +163,11 @@ let
           mode)   cmd_mode "''${2:-}" ;;
           start)  cmd_unit start "''${2:-}" ;;
           stop)   cmd_unit stop "''${2:-}" ;;
-          pull)   exec ai-pull-models ;;
+          pull) exec ai-pull-models ;;
+          pull-video)
+            shift
+            exec ai-pull-video "$@"
+            ;;
           -h|--help|help)
             cat <<'EOF'
     Usage: ai <command> [args]
@@ -175,6 +179,7 @@ let
       start <text|chat|roleplay|voice|image|all>
       stop  <text|chat|roleplay|voice|image|all>
       pull                           Pull spec-curated Ollama models
+      pull-video [pack...]           Download curated ComfyUI video model packs
     EOF
             ;;
           *)
@@ -204,7 +209,7 @@ let
             echo "  SillyTavern:  $WEB_BASE:${toString cfg.roleplay.port}"
             echo "  ComfyUI:      $WEB_BASE:${toString cfg.image.port}"
             ;;
-          status|mode|start|stop|pull)
+          status|mode|start|stop|pull|pull-video)
             exec ssh -t "$REMOTE" ai "$@"
             ;;
           -h|--help|help)
@@ -218,6 +223,7 @@ let
                                      Switch active AI workflow on $REMOTE over SSH
       start|stop <category>          Start or stop a single category on $REMOTE
       pull                           Pull curated Ollama models on $REMOTE
+      pull-video [pack...]           Download curated ComfyUI video models on $REMOTE
     EOF
             ;;
           *)

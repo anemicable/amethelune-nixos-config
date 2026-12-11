@@ -43,6 +43,10 @@
 
     video = {
       mode = lib.mkDefault "auto";
+      modelPacks = lib.mkDefault [
+        "ltx-video"
+        "wan22-5b"
+      ];
       autoStart = lib.mkDefault false;
     };
   };

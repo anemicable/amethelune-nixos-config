@@ -216,6 +216,21 @@ in
         description = "Local video generation workflows/models extending ComfyUI (off | auto | light | heavy).";
       };
 
+      modelPacks = mkOption {
+        type = types.listOf (
+          types.enum [
+            "ltx-video"
+            "wan22-5b"
+            "wan22-14b"
+          ]
+        );
+        default = [
+          "ltx-video"
+          "wan22-5b"
+        ];
+        description = "Curated ComfyUI video model packs to download with `ai pull-video` (ltx-video = fast 2B, wan22-5b = balanced 5B TI2V, wan22-14b = heavy 14B T2V MoE).";
+      };
+
       autoStart = mkOption {
         type = types.bool;
         default = false;
