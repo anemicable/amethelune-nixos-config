@@ -21,8 +21,9 @@ in
       "fs.protected_symlinks" = 1;
 
       # Strict reverse-path filtering & ignore ICMP redirects
-      "net.ipv4.conf.all.rp_filter" = 1;
-      "net.ipv4.conf.default.rp_filter" = 1;
+      # (mkDefault allows amethelune.features.vpn to relax rp_filter to loose mode 2)
+      "net.ipv4.conf.all.rp_filter" = lib.mkDefault 1;
+      "net.ipv4.conf.default.rp_filter" = lib.mkDefault 1;
       "net.ipv4.conf.all.accept_redirects" = 0;
       "net.ipv4.conf.default.accept_redirects" = 0;
       "net.ipv6.conf.all.accept_redirects" = 0;

@@ -27,6 +27,7 @@
         flatpak.enable = lib.mkDefault true;
       };
       tailscale.enable = lib.mkDefault true;
+      vpn.enable = lib.mkDefault true;
       android.enable = lib.mkDefault true;
       backups.borg.enable = lib.mkDefault true;
       cloud.gdrive.enable = lib.mkDefault true;

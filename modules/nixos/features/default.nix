@@ -11,5 +11,6 @@
     ./cloud.nix
     ./security
     ./tailscale.nix
+    ./vpn.nix
   ];
 }

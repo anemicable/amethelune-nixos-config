@@ -63,3 +63,27 @@ disk-usage *args:
 # Explore installed software by category & source (e.g. `just software -i`, `just software --gui`)
 software *args:
     @python3 ./scripts/software.py {{args}}
+
+# Interactive WireGuard VPN manager (or pass: add, sync, up, down, status, remove, autoconnect, ip)
+vpn *args:
+    @python3 ./scripts/vpn.py {{args}}
+
+# Interactively import a new WireGuard .conf connection (e.g. `just vpn-add ~/Downloads/sg.conf`)
+vpn-add *args:
+    @python3 ./scripts/vpn.py add {{args}}
+
+# Decrypt secrets/vpn/*.json via SOPS and import profiles into NetworkManager (pass `--force` to overwrite)
+vpn-sync *args:
+    @python3 ./scripts/vpn.py sync {{args}}
+
+# Connect or switch WireGuard VPN profile (interactive picker if name omitted)
+vpn-up *args:
+    @python3 ./scripts/vpn.py up {{args}}
+
+# Disconnect active WireGuard VPN tunnel(s)
+vpn-down *args:
+    @python3 ./scripts/vpn.py down {{args}}
+
+# Show saved WireGuard VPN profiles and active tunnel status
+vpn-status:
+    @python3 ./scripts/vpn.py status
