@@ -1,9 +1,13 @@
 {
   config,
+  osConfig,
   lib,
   pkgs,
   ...
 }:
+let
+  flakeDir = osConfig.amethelune.user.flakeDir;
+in
 {
   programs.zsh = {
     enable = true;
@@ -26,6 +30,39 @@
       [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
       typeset -g POWERLEVEL9K_PROMPT_ADD_NEWLINE=true
+
+      # Fall back to Amethelune's justfile when no local justfile exists
+      just() {
+        local arg has_flag=0 dir="$PWD" has_local=0
+        for arg in "$@"; do
+          case "$arg" in
+            -f|--justfile|-f=*|--justfile=*|-g|--global-justfile|-h|--help|-V|--version|--completions)
+              has_flag=1
+              break
+              ;;
+          esac
+        done
+
+        if (( ! has_flag )); then
+          while true; do
+            if [[ -f "$dir/justfile" || -f "$dir/Justfile" || -f "$dir/.justfile" || -f "$dir/.Justfile" ]]; then
+              has_local=1
+              break
+            fi
+            [[ "$dir" == "/" ]] && break
+            dir="''${dir:h}"
+          done
+        fi
+
+        if (( has_flag || has_local )); then
+          command just "$@"
+        else
+          JUST_CALLER_PWD="$PWD" command just \
+            --justfile "${flakeDir}/justfile" \
+            --working-directory "${flakeDir}" \
+            "$@"
+        fi
+      }
     '';
   };
 

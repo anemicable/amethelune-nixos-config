@@ -707,6 +707,12 @@ def cmd_add(file_arg: str | None = None) -> int:
 
     if file_arg:
         path = Path(file_arg).expanduser()
+        if not path.is_absolute() and not path.is_file():
+            caller_pwd = os.environ.get("JUST_CALLER_PWD")
+            if caller_pwd:
+                alt = Path(caller_pwd) / path
+                if alt.is_file():
+                    path = alt
         if not path.is_file():
             err(f"File not found: {path}")
             return 1
@@ -729,6 +735,12 @@ def cmd_add(file_arg: str | None = None) -> int:
                 warn("Cancelled.")
                 return 0
             path = Path(raw_path).expanduser()
+            if not path.is_absolute() and not path.is_file():
+                caller_pwd = os.environ.get("JUST_CALLER_PWD")
+                if caller_pwd:
+                    alt = Path(caller_pwd) / path
+                    if alt.is_file():
+                        path = alt
             if not path.is_file():
                 err(f"File not found: {path}")
                 return 1
