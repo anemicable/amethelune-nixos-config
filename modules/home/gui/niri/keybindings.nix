@@ -31,22 +31,22 @@ let
 
   translateBind =
     _key: bind:
-    if bind.raw ? niri then
-      bind.raw.niri
-    else if bind.spawn != null then
-      { action.spawn = bind.spawn; }
-    else if bind.shellAction != null then
-      let
-        cmd = shellActions.${bind.shellAction} or null;
-      in
-      if cmd != null then { action.spawn = cmd; } else null
-    else if bind.action != null then
-      let
-        niriAction = translateAction bind.action bind.arg;
-      in
-      if niriAction != null then { action = niriAction; } else null
-    else
-      null;
+    bind.raw.niri or (
+      if bind.spawn != null then
+        { action.spawn = bind.spawn; }
+      else if bind.shellAction != null then
+        let
+          cmd = shellActions.${bind.shellAction} or null;
+        in
+        if cmd != null then { action.spawn = cmd; } else null
+      else if bind.action != null then
+        let
+          niriAction = translateAction bind.action bind.arg;
+        in
+        if niriAction != null then { action = niriAction; } else null
+      else
+        null
+    );
 
   translatedBinds = lib.filterAttrs (_: v: v != null) (lib.mapAttrs translateBind keybindings);
 in

@@ -64,22 +64,22 @@ let
     let
       prefix = parseKey combo;
     in
-    if bind.raw ? hyprland then
-      bind.raw.hyprland
-    else if bind.spawn != null then
-      "${prefix}, exec, ${lib.escapeShellArgs bind.spawn}"
-    else if bind.shellAction != null then
-      let
-        cmd = shellActions.${bind.shellAction} or null;
-      in
-      if cmd != null then "${prefix}, exec, ${lib.escapeShellArgs cmd}" else null
-    else if bind.action != null then
-      let
-        hyprAction = translateAction bind.action bind.arg;
-      in
-      if hyprAction != null then "${prefix}, ${hyprAction}" else null
-    else
-      null;
+    bind.raw.hyprland or (
+      if bind.spawn != null then
+        "${prefix}, exec, ${lib.escapeShellArgs bind.spawn}"
+      else if bind.shellAction != null then
+        let
+          cmd = shellActions.${bind.shellAction} or null;
+        in
+        if cmd != null then "${prefix}, exec, ${lib.escapeShellArgs cmd}" else null
+      else if bind.action != null then
+        let
+          hyprAction = translateAction bind.action bind.arg;
+        in
+        if hyprAction != null then "${prefix}, ${hyprAction}" else null
+      else
+        null
+    );
 
   translatedBinds = lib.filter (v: v != null) (lib.mapAttrsToList translateBind keybindings);
 in
