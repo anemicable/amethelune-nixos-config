@@ -85,6 +85,75 @@ type chromiumBookmarksFile struct {
 	Roots map[string]chromiumBookmarkNode `json:"roots"`
 }
 
+// --- DMS dynamic color cache (~/.cache/DankMaterialShell/dms-colors.json) ---
+
+type dmsColorsFile struct {
+	Mode   string                       `json:"mode"`
+	Colors map[string]map[string]string `json:"colors"`
+}
+
+func hexToFuzzel(hexColor, alpha string) string {
+	h := strings.TrimPrefix(strings.TrimSpace(hexColor), "#")
+	if len(h) == 6 {
+		return strings.ToLower(h + alpha)
+	}
+	if len(h) == 8 {
+		return strings.ToLower(h)
+	}
+	return ""
+}
+
+func loadDMSColorArgs(home string) []string {
+	cacheDir := os.Getenv("XDG_CACHE_HOME")
+	if cacheDir == "" {
+		cacheDir = filepath.Join(home, ".cache")
+	}
+	path := filepath.Join(cacheDir, "DankMaterialShell", "dms-colors.json")
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil
+	}
+
+	var parsed dmsColorsFile
+	if err := json.Unmarshal(data, &parsed); err != nil {
+		return nil
+	}
+
+	mode := parsed.Mode
+	if mode == "" {
+		mode = "dark"
+	}
+	palette, ok := parsed.Colors[mode]
+	if !ok {
+		palette, ok = parsed.Colors["dark"]
+		if !ok {
+			return nil
+		}
+	}
+
+	var args []string
+	addColor := func(flagName, token, alpha string) {
+		if raw, exists := palette[token]; exists {
+			if c := hexToFuzzel(raw, alpha); c != "" {
+				args = append(args, flagName, c)
+			}
+		}
+	}
+
+	addColor("--background-color", "surface_container", "f2")
+	addColor("--text-color", "on_surface", "ff")
+	addColor("--prompt-color", "primary", "ff")
+	addColor("--placeholder-color", "on_surface_variant", "ff")
+	addColor("--input-color", "on_surface", "ff")
+	addColor("--match-color", "primary", "ff")
+	addColor("--selection-color", "primary_container", "ff")
+	addColor("--selection-text-color", "on_primary_container", "ff")
+	addColor("--selection-match-color", "primary", "ff")
+	addColor("--border-color", "outline_variant", "cc")
+
+	return args
+}
+
 type chromiumBookmarkNode struct {
 	Name     string                 `json:"name"`
 	Type     string                 `json:"type"`
@@ -487,7 +556,7 @@ func resolveTypedInput(input, searchTemplate string) string {
 	return strings.ReplaceAll(searchTemplate, "%s", url.QueryEscape(q))
 }
 
-func runFuzzel(fuzzelBin, fuzzelConfig, prompt string, lines []string) (string, error) {
+func runFuzzel(fuzzelBin, fuzzelConfig, prompt string, extraArgs, lines []string) (string, error) {
 	args := []string{
 		"--dmenu",
 		"--prompt", prompt,
@@ -496,6 +565,7 @@ func runFuzzel(fuzzelBin, fuzzelConfig, prompt string, lines []string) (string, 
 	if fuzzelConfig != "" {
 		args = append(args, "--config", fuzzelConfig)
 	}
+	args = append(args, extraArgs...)
 
 	cmd := exec.Command(fuzzelBin, args...)
 	cmd.Stdin = strings.NewReader(strings.Join(lines, "\n"))
@@ -567,8 +637,9 @@ func main() {
 
 	items = dedupeAndSort(items)
 	lines, displayToURL := formatDisplayLines(items, includeHome, *homeURL)
+	colorArgs := loadDMSColorArgs(home)
 
-	selection, err := runFuzzel(*fuzzelBin, *fuzzelConfig, prompt, lines)
+	selection, err := runFuzzel(*fuzzelBin, *fuzzelConfig, prompt, colorArgs, lines)
 	if err != nil || strings.TrimSpace(selection) == "" {
 		return
 	}
