@@ -32,6 +32,24 @@ in
       enableClipboardPaste = true; # wtype
     };
 
+    # Semantic shell actions consumed by `amethelune.gui.keybindings`
+    amethelune.gui.shellActions = {
+      launcher = [
+        "dms"
+        "ipc"
+        "call"
+        "launcher"
+        "toggle"
+      ];
+      settings = [
+        "dms"
+        "ipc"
+        "call"
+        "settings"
+        "toggle"
+      ];
+    };
+
     # Live out-of-store symlink so DMS UI edits persist straight back into the repo
     xdg.configFile."DankMaterialShell" = {
       source = config.lib.file.mkOutOfStoreSymlink "${osConfig.amethelune.user.flakeDir}/config/dms";
