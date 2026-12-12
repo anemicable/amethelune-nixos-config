@@ -47,6 +47,8 @@ let
     font=sans-serif:size=11
     dpi-aware=auto
     use-bold=yes
+    icons-enabled=yes
+    icon-theme=Tela-black
     match-mode=fzf
     sort-result=no
     lines=14
@@ -77,6 +79,7 @@ let
     exec ${lib.getExe ametheluneLinksBin} \
       --fuzzel ${lib.getExe pkgs.fuzzel} \
       --fuzzel-config ${fuzzelConfig} \
+      --sqlite3 ${lib.getExe pkgs.sqlite} \
       --home-url ${lib.escapeShellArg cfg.homeUrl} \
       --search-url ${lib.escapeShellArg cfg.searchUrl} \
       "$@"

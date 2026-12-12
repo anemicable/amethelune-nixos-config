@@ -3,9 +3,11 @@ package main
 import (
 	"bufio"
 	"bytes"
+	"encoding/hex"
 	"encoding/json"
 	"flag"
 	"fmt"
+	"io"
 	"net"
 	"net/url"
 	"os"
@@ -13,6 +15,7 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"time"
 )
 
 type BrowserProfile struct {
@@ -499,14 +502,162 @@ func compactHost(rawURL string) string {
 	return host
 }
 
-func formatDisplayLines(items []BookmarkItem, includeHome bool, homeURL string) ([]string, map[string]string) {
+func faviconCacheDir(home string) string {
+	cacheDir := os.Getenv("XDG_CACHE_HOME")
+	if cacheDir == "" {
+		cacheDir = filepath.Join(home, ".cache")
+	}
+	return filepath.Join(cacheDir, "amethelune-links", "favicons")
+}
+
+func safeHostFilename(host string) string {
+	h := strings.ToLower(strings.TrimSpace(host))
+	h = strings.ReplaceAll(h, ":", "_")
+	h = strings.ReplaceAll(h, "/", "_")
+	h = strings.ReplaceAll(h, "\\", "_")
+	h = strings.ReplaceAll(h, "..", "_")
+	if h == "" || h == "." {
+		return ""
+	}
+	return h + ".png"
+}
+
+func faviconPathsForProfiles(profiles []BrowserProfile) []string {
+	var out []string
+	for _, p := range profiles {
+		for _, bp := range p.BookmarkPaths {
+			fp := filepath.Join(filepath.Dir(bp), "Favicons")
+			if _, err := os.Stat(fp); err == nil {
+				out = append(out, fp)
+			}
+		}
+	}
+	return out
+}
+
+func copyFileToTemp(src string) (string, error) {
+	in, err := os.Open(src)
+	if err != nil {
+		return "", err
+	}
+	defer in.Close()
+
+	tmp, err := os.CreateTemp("", "amethelune-favicons-*.db")
+	if err != nil {
+		return "", err
+	}
+	tmpPath := tmp.Name()
+	if _, err := io.Copy(tmp, in); err != nil {
+		tmp.Close()
+		_ = os.Remove(tmpPath)
+		return "", err
+	}
+	if err := tmp.Close(); err != nil {
+		_ = os.Remove(tmpPath)
+		return "", err
+	}
+	return tmpPath, nil
+}
+
+func syncFavicons(sqliteBin string, profiles []BrowserProfile, cacheDir string) {
+	if sqliteBin == "" {
+		return
+	}
+	if err := os.MkdirAll(cacheDir, 0o755); err != nil {
+		return
+	}
+
+	written := make(map[string]struct{})
+	pngMagic := []byte{0x89, 'P', 'N', 'G', '\r', '\n', 0x1a, '\n'}
+
+	const query = `SELECT im.page_url, hex(fb.image_data)
+FROM icon_mapping im
+JOIN favicon_bitmaps fb ON im.icon_id = fb.icon_id
+WHERE fb.image_data IS NOT NULL
+ORDER BY fb.width DESC;`
+
+	for _, dbPath := range faviconPathsForProfiles(profiles) {
+		tmpPath, err := copyFileToTemp(dbPath)
+		if err != nil {
+			continue
+		}
+
+		cmd := exec.Command(sqliteBin, "-separator", "\t", tmpPath, query)
+		out, err := cmd.Output()
+		_ = os.Remove(tmpPath)
+		if err != nil {
+			continue
+		}
+
+		scanner := bufio.NewScanner(bytes.NewReader(out))
+		scanner.Buffer(make([]byte, 64*1024), 4*1024*1024)
+		for scanner.Scan() {
+			line := scanner.Text()
+			tabIdx := strings.IndexByte(line, '\t')
+			if tabIdx <= 0 {
+				continue
+			}
+			pageURL := line[:tabIdx]
+			hexBlob := line[tabIdx+1:]
+
+			host := compactHost(pageURL)
+			fname := safeHostFilename(host)
+			if fname == "" {
+				continue
+			}
+			if _, ok := written[fname]; ok {
+				continue
+			}
+
+			raw, err := hex.DecodeString(strings.TrimSpace(hexBlob))
+			if err != nil || len(raw) < len(pngMagic) || !bytes.Equal(raw[:len(pngMagic)], pngMagic) {
+				continue
+			}
+
+			dest := filepath.Join(cacheDir, fname)
+			if err := os.WriteFile(dest, raw, 0o644); err == nil {
+				written[fname] = struct{}{}
+			}
+		}
+	}
+
+	stamp := filepath.Join(cacheDir, ".synced")
+	_ = os.WriteFile(stamp, []byte(time.Now().Format(time.RFC3339)+"\n"), 0o644)
+}
+
+func faviconSyncState(profiles []BrowserProfile, cacheDir string) (needsInit bool, needsRefresh bool) {
+	stampInfo, err := os.Stat(filepath.Join(cacheDir, ".synced"))
+	if err != nil {
+		return true, false
+	}
+	stampTime := stampInfo.ModTime()
+	for _, dbPath := range faviconPathsForProfiles(profiles) {
+		if info, err := os.Stat(dbPath); err == nil && info.ModTime().After(stampTime) {
+			return false, true
+		}
+	}
+	return false, false
+}
+
+func resolveIconForURL(rawURL, cacheDir string) string {
+	fname := safeHostFilename(compactHost(rawURL))
+	if fname != "" {
+		path := filepath.Join(cacheDir, fname)
+		if _, err := os.Stat(path); err == nil {
+			return path
+		}
+	}
+	return "user-bookmarks"
+}
+
+func formatDisplayLines(items []BookmarkItem, includeHome bool, homeURL, cacheDir string) ([]string, map[string]string) {
 	lines := make([]string, 0, len(items)+1)
 	displayToURL := make(map[string]string, len(items)+1)
 
 	if includeHome && homeURL != "" {
-		homeLine := fmt.Sprintf("⌂ Home  —  %s", compactHost(homeURL))
-		lines = append(lines, homeLine)
-		displayToURL[homeLine] = homeURL
+		homeLabel := fmt.Sprintf("⌂ Home  —  %s", compactHost(homeURL))
+		lines = append(lines, homeLabel+"\x00icon\x1fgo-home")
+		displayToURL[homeLabel] = homeURL
 	}
 
 	for _, item := range items {
@@ -527,7 +678,8 @@ func formatDisplayLines(items []BookmarkItem, includeHome bool, homeURL string) 
 			label = fmt.Sprintf("%s (%s)", label, item.URL)
 		}
 
-		lines = append(lines, label)
+		iconSpec := resolveIconForURL(item.URL, cacheDir)
+		lines = append(lines, label+"\x00icon\x1f"+iconSpec)
 		displayToURL[label] = item.URL
 	}
 
@@ -593,6 +745,8 @@ func spawnDetached(argv []string) error {
 func main() {
 	fuzzelBin := flag.String("fuzzel", "fuzzel", "Path to fuzzel binary")
 	fuzzelConfig := flag.String("fuzzel-config", "", "Path to fuzzel config file")
+	sqliteBin := flag.String("sqlite3", "sqlite3", "Path to sqlite3 binary for extracting browser favicons")
+	syncOnly := flag.Bool("sync-favicons", false, "Only refresh cached browser favicons and exit")
 	homeURL := flag.String("home-url", "https://duckduckgo.com", "Fallback home URL when no browser is on the workspace")
 	searchURL := flag.String("search-url", "https://duckduckgo.com/?q=%s", "Search URL template for non-URL queries")
 	flag.Parse()
@@ -603,6 +757,21 @@ func main() {
 	}
 
 	profiles := knownProfiles(home)
+	cacheDir := faviconCacheDir(home)
+
+	if *syncOnly {
+		syncFavicons(*sqliteBin, profiles, cacheDir)
+		return
+	}
+
+	if needsInit, needsRefresh := faviconSyncState(profiles, cacheDir); needsInit {
+		syncFavicons(*sqliteBin, profiles, cacheDir)
+	} else if needsRefresh {
+		if selfExe, err := os.Executable(); err == nil {
+			_ = spawnDetached([]string{selfExe, "--sync-favicons", "--sqlite3", *sqliteBin})
+		}
+	}
+
 	active := detectNiriBrowser(profiles)
 	if active == nil {
 		active = detectHyprlandBrowser(profiles)
@@ -636,7 +805,7 @@ func main() {
 	}
 
 	items = dedupeAndSort(items)
-	lines, displayToURL := formatDisplayLines(items, includeHome, *homeURL)
+	lines, displayToURL := formatDisplayLines(items, includeHome, *homeURL, cacheDir)
 	colorArgs := loadDMSColorArgs(home)
 
 	selection, err := runFuzzel(*fuzzelBin, *fuzzelConfig, prompt, colorArgs, lines)
