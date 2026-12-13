@@ -33,6 +33,10 @@
 
     voice = {
       mode = lib.mkDefault "auto";
+      voicePacks = lib.mkDefault [
+        "kokoro"
+        "piper-all"
+      ];
       autoStart = lib.mkDefault false;
     };
 

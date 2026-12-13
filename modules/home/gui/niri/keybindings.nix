@@ -26,6 +26,12 @@ let
       { focus-workspace = arg; }
     else if action == "move-to-workspace" then
       { move-column-to-workspace = arg; }
+    else if action == "screenshot" then
+      { screenshot = { }; }
+    else if action == "screenshot-screen" then
+      { screenshot-screen = { }; }
+    else if action == "screenshot-window" then
+      { screenshot-window = { }; }
     else
       null;
 

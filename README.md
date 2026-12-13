@@ -97,6 +97,7 @@ just switch
 | `ai mode <code\|roleplay\|image\|studio\|off>` | Switch active AI workflow at runtime to free/allocate VRAM |
 | `ai start\|stop <text\|chat\|roleplay\|voice\|image\|video\|all>` | Start or stop an individual AI service group |
 | `ai pull` | Pull spec-curated Ollama models |
+| `ai pull-voices [pack\|model...]` | Download curated Speaches TTS voice packs (`--list` to inspect packs) |
 | `ai pull-video [pack...]` | Download curated ComfyUI video packs (`--list` to inspect packs) |
 | `ai help` | Show CLI help in the terminal |
 
@@ -124,6 +125,11 @@ Models are **not** downloaded during `nixos-rebuild` (`autoPullModels` defaults 
 ```bash
 # Download the spec-curated Ollama models for this host
 ai pull
+
+# Download curated Speaches TTS voice packs (defaults: kokoro + piper-all)
+ai pull-voices
+ai pull-voices --list         # list available packs & defaults
+ai pull-voices piper-en       # pull only English Piper voices
 
 # Download curated ComfyUI video model packs (defaults: ltx-video + wan22-5b)
 ai pull-video
@@ -156,6 +162,10 @@ ai stop  <text|chat|roleplay|voice|image|video|all>
       extraModels = [ "deepseek-r1:32b" ];
       # autoPullModels = true; # pull via systemd instead of `ai pull`
       # keepAlive = "15m";
+    };
+    voice = {
+      voicePacks = [ "kokoro" "piper-all" ]; # or "piper-en" for English only
+      # extraModels = [ "speaches-ai/piper-en_US-lessac-medium" ];
     };
     video = {
       modelPacks = [ "ltx-video" "wan22-5b" ]; # or include "wan22-14b"

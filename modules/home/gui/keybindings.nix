@@ -73,6 +73,9 @@ let
             "focus-next"
             "focus-workspace"
             "move-to-workspace"
+            "screenshot"
+            "screenshot-screen"
+            "screenshot-window"
           ]
         );
         default = null;
@@ -217,6 +220,20 @@ in
         "Mod+WheelScrollUp" = mkDefault {
           description = "Focus previous window/column";
           action = "focus-prev";
+        };
+
+        # Screenshots
+        "Mod+Delete" = mkDefault {
+          description = "Interactive screenshot";
+          action = "screenshot";
+        };
+        "Mod+Ctrl+Delete" = mkDefault {
+          description = "Screenshot entire screen";
+          action = "screenshot-screen";
+        };
+        "Mod+Alt+Delete" = mkDefault {
+          description = "Screenshot focused window";
+          action = "screenshot-window";
         };
 
         # Desktop shell IPC (resolved dynamically via `amethelune.gui.shellActions`)

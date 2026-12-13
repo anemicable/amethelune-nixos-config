@@ -180,6 +180,28 @@ in
         default = 8001;
         description = "Listening port for the OpenAI-compatible voice API.";
       };
+
+      voicePacks = mkOption {
+        type = types.listOf (
+          types.enum [
+            "kokoro"
+            "piper-en"
+            "piper-all"
+          ]
+        );
+        default = [
+          "kokoro"
+          "piper-all"
+        ];
+        description = "Curated Speaches TTS voice packs to download with `ai pull-voices` (kokoro = Kokoro 82M 54 multilingual voices, piper-en = all English Piper voices, piper-all = all Piper voices in the Speaches registry).";
+      };
+
+      extraModels = mkOption {
+        type = types.listOf types.str;
+        default = [ ];
+        example = [ "speaches-ai/piper-en_US-lessac-medium" ];
+        description = "Additional Speaches TTS/STT model IDs to download with `ai pull-voices`.";
+      };
     };
 
     image = {
