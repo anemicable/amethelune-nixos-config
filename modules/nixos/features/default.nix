@@ -6,6 +6,7 @@
     ./android.nix
     ./gaming.nix
     ./containers.nix
+    ./postgresql.nix
     ./qbittorrent.nix
     ./backups.nix
     ./cloud.nix
