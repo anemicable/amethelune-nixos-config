@@ -42,6 +42,18 @@ in
         ubuntu-sans
         ubuntu-sans-mono
 
+        # Everyday reading, modern UI & Microsoft/Office compatibility fonts
+        atkinson-hyperlegible-next
+        adwaita-fonts
+        work-sans
+        lato
+        nunito
+        source-sans
+        source-serif
+        corefonts
+        vista-fonts
+        liberation_ttf
+
         # Extended code & Nerd Fonts
         googlesans-code
         nerd-fonts.googlesanscode
